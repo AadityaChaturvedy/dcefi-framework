@@ -1,62 +1,51 @@
-"""Unit tests for data ingestion modules in offline/mock mode."""
+"""Tests for source-only ingestion safeguards that do not call external APIs."""
 
-import unittest
 import json
-from pathlib import Path
 import sys
+import unittest
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from src.ingestion import (
-    extract_landsat_lst,
-    extract_sentinel_indices,
-    extract_era5_climate,
-    extract_osm_footprints,
-    extract_cluster_features,
-    _meters_to_deg,
-)
+import src.ingestion as ingestion
+from src.ingestion import SourceDataUnavailable, _study_geometries, _utc_now
 
 
-class TestIngestionPipeline(unittest.TestCase):
-
+class TestSourceOnlyIngestion(unittest.TestCase):
     def setUp(self):
-        with open(ROOT / "config" / "dc_clusters.json", "r", encoding="utf-8") as f:
-            self.config = json.load(f)
+        with open(ROOT / "config" / "dc_clusters.json", "r", encoding="utf-8") as file_handle:
+            self.config = json.load(file_handle)
+        self.original_gee_state = ingestion._GEE_INITIALIZED
 
-    def test_config_structure(self):
+    def tearDown(self):
+        ingestion._GEE_INITIALIZED = self.original_gee_state
+
+    def test_study_site_schema_has_no_estimated_operational_fields(self):
         clusters = self.config.get("clusters", [])
         self.assertGreaterEqual(len(clusters), 5)
-        for c in clusters:
-            self.assertTrue(8.0 <= c["latitude"] <= 36.0)
-            self.assertTrue(68.0 <= c["longitude"] <= 97.0)
+        unsupported_fields = {"capacity_mw_est", "cooling_type", "operational_year", "facility_type"}
+        for cluster in clusters:
+            self.assertTrue(8.0 <= cluster["latitude"] <= 36.0)
+            self.assertTrue(68.0 <= cluster["longitude"] <= 97.0)
+            self.assertFalse(unsupported_fields.intersection(cluster))
 
-    def test_meters_to_deg(self):
-        dlat, dlon = _meters_to_deg(111320.0, 0.0)
-        self.assertAlmostEqual(dlat, 1.0, places=3)
-        self.assertAlmostEqual(dlon, 1.0, places=3)
+    def test_extractors_fail_closed_without_authenticated_source_access(self):
+        ingestion._GEE_INITIALIZED = False
+        with self.assertRaises(SourceDataUnavailable):
+            ingestion.extract_landsat_lst(19.1412, 73.0089, "2023-01-01", "2023-12-31")
+        with self.assertRaises(SourceDataUnavailable):
+            ingestion.extract_sentinel_indices(19.1412, 73.0089, "2023-01-01", "2023-12-31")
+        with self.assertRaises(SourceDataUnavailable):
+            ingestion.extract_era5_climate(19.1412, 73.0089, "2023-01-01", "2023-12-31")
 
-    def test_landsat_lst_offline(self):
-        res = extract_landsat_lst(19.1412, 73.0089, "2023-01-01", "2023-12-31")
-        self.assertIsNotNone(res["delta_t_lst_c"])
+    def test_study_geometry_requires_authenticated_source_access(self):
+        ingestion._GEE_INITIALIZED = False
+        with self.assertRaises(SourceDataUnavailable):
+            _study_geometries(19.1412, 73.0089, 500, 1500, 4000)
 
-    def test_sentinel_indices_offline(self):
-        res = extract_sentinel_indices(13.0982, 80.1625, "2023-01-01", "2023-12-31")
-        self.assertIn("delta_ndvi", res)
-
-    def test_era5_climate_offline(self):
-        res = extract_era5_climate(28.5085, 77.3821, "2023-01-01", "2023-12-31")
-        self.assertIn("ambient_temp_2m_c", res)
-
-    def test_osm_footprints(self):
-        res = extract_osm_footprints(12.9784, 77.7289, 400.0)
-        self.assertTrue(0.0 <= res["builtup_density_ratio"] <= 1.0)
-
-    def test_extract_cluster_features_end_to_end(self):
-        record = extract_cluster_features(self.config["clusters"][0], "2023-01-01", "2023-12-31")
-        self.assertIn("delta_t_lst_c", record)
-        self.assertIn("ndvi_core", record)
-        self.assertIn("ambient_temp_era5_c", record)
+    def test_retrieval_timestamp_is_utc(self):
+        self.assertTrue(_utc_now().endswith("Z"))
 
 
 if __name__ == "__main__":

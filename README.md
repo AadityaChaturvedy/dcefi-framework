@@ -40,31 +40,37 @@ The system implements a **dual-ring zonal statistics** methodology:
    $$\Delta T = \text{LST}_{\text{core}} - \text{LST}_{\text{baseline}}$$
 4. **Vegetation & Moisture Shift ($\Delta\text{NDVI}$, $\Delta\text{NDWI}$)**:
    $$\Delta\text{NDVI} = \text{NDVI}_{\text{core}} - \text{NDVI}_{\text{baseline}}$$
+5. **DCEFI Composite Index ($0-100$)**:
+   Multi-criteria synthesis combining normalized thermal anomaly, canopy depletion ($-\Delta\text{NDVI}$), built-up surface intensity ($\text{NDBI}$), and moisture deficit ($-\text{NDWI}$).
+6. **Radial Plume Decay Modeling**:
+   Fits the radial dispersion curve $T(r) = T_{\infty} + \Delta T_0 e^{-r / \lambda}$ to quantify the characteristic decay length $\lambda$ (meters).
 
 ---
 
-## 🛰️ Multi-Source Data Pipeline
+## 🛰️ Multi-Source Data Pipeline (Source-Only / Fail-Closed)
 
-| Sensor / Source | Dataset Identifier | Resolution / Cadence | Extracted Indicators |
+| Sensor / Source | Dataset Identifier | Resolution / Cadence | Extracted Indicators & Screening |
 |---|---|---|---|
-| **Landsat 8 & 9 (TIRS)** | `LANDSAT/LC08_LC09/C02/T1_L2` | 30m / 8–16 days | Land Surface Temperature (LST, °C), $\Delta T$ |
-| **Sentinel-2 (MSI)** | `COPERNICUS/S2_SR_HARMONIZED` | 10m–20m / 5 days | NDVI (Vegetation), NDWI (Moisture), NDBI (Built-up) |
-| **ECMWF ERA5-Land** | `ECMWF/ERA5_LAND/HOURLY` | ~11km (0.1°) / Hourly | 2m Air Temperature, Surface Solar Radiation ($MJ/m^2$) |
-| **OpenStreetMap** | Overpass API (`building=*`) | Vector polygons | Built-up Footprint Area ($m^2$), Structural Density Ratio |
+| **Landsat 8 & 9 (TIRS)** | `LANDSAT/LC08_LC09/C02/T1_L2` | 30m / 8–16 days | Land Surface Temperature (LST, °C), $\Delta T$, `ST_QA` uncertainty (K). `QA_PIXEL` screens fill, clouds, shadow, cirrus, snow. |
+| **Sentinel-2 (MSI)** | `COPERNICUS/S2_SR_HARMONIZED` | 20m analysis scale / 5 days | NDVI, NDWI, NDBI. Scene Classification Layer (`SCL`) restricted to valid classes 4–7. |
+| **ECMWF ERA5-Land** | `ECMWF/ERA5_LAND/HOURLY` | ~11km (0.1°) / Hourly | 2m Air Temperature, Downward Surface Solar Radiation ($MJ/m^2/hr$). |
+
+> [!NOTE]
+> **Source-Only Integrity**: The framework operates on a strict fail-closed policy (`SourceDataUnavailable`). It never substitutes synthetic values or unverified heuristics. Every extraction generates an observation manifest recording satellite product IDs and UTC acquisition timestamps.
 
 ---
 
-## 🏢 Monitored Facility Clusters (`config/dc_clusters.json`)
+## 🏢 Monitored Study Locations (`config/dc_clusters.json`)
 
 The pipeline tracks key hyperscale and enterprise colocation corridors across India:
-- **Navi Mumbai** (`mum_rabale_01`): Rabale & Airoli DC Corridor (120 MW, Chilled Water / Hybrid)
-- **Mumbai** (`mum_chandivali_01`): Chandivali Tech Hub (85 MW, Air-cooled Chillers)
-- **Chennai** (`chn_ambattur_01`): Ambattur Industrial Cluster (95 MW, Water-cooled Centrifugal)
-- **Chennai** (`chn_siruseri_01`): Siruseri SIPCOT IT Corridor (70 MW, Direct Evaporative / CW)
-- **Bengaluru** (`blr_whitefield_01`): Whitefield EPIP (60 MW, Direct Expansion / Air-cooled)
-- **Hyderabad** (`hyd_madhapur_01`): HITEC City & Madhapur (75 MW, Chilled Water / Hybrid)
-- **Noida** (`ncr_noida_sec132_01`): Sector 132 Expressway Corridor (110 MW, CW + Economizer)
-- **Pune** (`pun_hinjawadi_01`): Hinjawadi Rajiv Gandhi Infotech Park (50 MW, Air-cooled Chillers)
+- **Navi Mumbai** (`mum_rabale_01`): Rabale & Airoli DC Corridor
+- **Mumbai** (`mum_chandivali_01`): Chandivali Tech Hub
+- **Chennai** (`chn_ambattur_01`): Ambattur Industrial Cluster
+- **Chennai** (`chn_siruseri_01`): Siruseri SIPCOT IT Corridor
+- **Bengaluru** (`blr_whitefield_01`): Whitefield EPIP
+- **Hyderabad** (`hyd_madhapur_01`): HITEC City & Madhapur
+- **Noida** (`ncr_noida_sec132_01`): Sector 132 Expressway Corridor
+- **Pune** (`pun_hinjawadi_01`): Hinjawadi Rajiv Gandhi Infotech Park
 
 ---
 
@@ -72,22 +78,24 @@ The pipeline tracks key hyperscale and enterprise colocation corridors across In
 
 ```
 ├── config/
-│   └── dc_clusters.json               # Facility coordinates, MW ratings, cooling types & buffer radii
+│   └── dc_clusters.json               # Study site centroid coordinates and buffer radii
 ├── data/
-│   ├── raw/                           # Raw satellite scene cache (.gitkeep)
+│   ├── raw/                           # Observation manifests with provenance and scene IDs
 │   └── processed/                     # Extracted indicator records (CSV & JSON)
 │       ├── dc_ingested_features.csv
 │       ├── dc_ingested_features.json
-│       └── temporal_mum_rabale_01_2017_2023.csv
+│       └── temporal_mum_rabale_01_2016_2024.csv
 ├── scripts/
 │   ├── run_ingestion.py               # Batch multi-source ingestion CLI runner
-│   ├── run_temporal_analysis.py       # Longitudinal pre vs. post-operational analyzer
+│   ├── run_temporal_analysis.py       # Longitudinal annual trend runner with manifest export
 │   └── generate_report_docx.py        # Zero-dependency OpenXML .docx progress report generator
 ├── src/
 │   ├── __init__.py
-│   └── ingestion.py                   # Unified EO & GIS extractor (Landsat, Sentinel-2, ERA5, OSM)
+│   ├── ingestion.py                   # Source-only EO & climate extractor (Landsat, Sentinel-2, ERA5)
+│   └── metrics.py                     # DCEFI composite index (0-100) & radial decay curve fitting
 ├── tests/
-│   └── test_ingestion_offline.py      # Unit test suite with offline mock validation
+│   ├── test_ingestion_offline.py      # Source-only fail-closed & schema safeguard tests
+│   └── test_metrics.py                # DCEFI index & radial decay unit tests
 ├── requirements.txt                   # Dependency manifest (earthengine-api, pandas, requests)
 ├── .gitignore                         # Git exclusion rules
 ├── LICENSE                            # MIT License

@@ -74,22 +74,32 @@ Extracted directly via [`scripts/run_temporal_analysis.py`](file:///Users/aadity
 
 ---
 
-## 4. What Remains Assumed (To Be Refined for Journal Submission)
+## 4. Current Architecture & Modeling Enhancements
 
-While all raw satellite, climate, and vector metrics are now **empirically true**, the following structural modeling assumptions remain to be addressed in subsequent research phases:
-
-1. **Circular Zonal Buffer Assumption**:
-   * Data center facilities are currently represented as 400m–600m circular disks. Cadastral parcel polygons should replace circular geometry to prevent boundary leakage into non-DC industrial facilities.
-2. **UHI Industrial Decoupling**:
-   * The reference ring must be masked for land-use/land-cover (LULC) parity (e.g. comparing industrial parcel to industrial baseline) to prevent background industrial bias from exaggerating or muting the data center thermal footprint.
-3. **Reported vs. Actual IT Load**:
-   * Capacity MW values ($120\text{ MW}$, $85\text{ MW}$, etc.) are nameplate ratings. Real metered hourly consumption or transformer data is needed to correlate $\Delta T / \text{MW}$ precisely.
+1. **Source-Only / Fail-Closed Paradigm (`src/ingestion.py`)**:
+   * Removed all synthetic mocks and unverified fallbacks. Extractors strictly raise `SourceDataUnavailable` if satellite data or credentials are absent.
+   * Full provenance tracking: every extraction outputs an `observation_manifest` logging satellite scene IDs, Earth Engine indices, and acquisition timestamps in UTC alongside DOI citations.
+   * Strict QA bitmasking: Landsat Collection 2 `QA_PIXEL` screens fill, cloud, cirrus, cloud shadow, and snow, while extracting `ST_QA` uncertainty (K). Sentinel-2 `SCL` is filtered to valid surface classes 4–7 at 20m scale.
+2. **Purge of Unverified Engineering Estimates (`config/dc_clusters.json`)**:
+   * Removed secondary, unmetered nameplate assumptions (`capacity_mw_est`, `cooling_type`, `facility_type`, `operational_year`), retaining only verified geodesic coordinates and study radii.
+3. **DCEFI Composite Index & Radial Decay Analytics (`src/metrics.py`)**:
+   * Formulated and implemented the Data Centre Environmental Footprint Index (0–100), synthesizing normalized thermal anomaly, canopy depletion, built-up intensity, and moisture deficit.
+   * Implemented logarithmic least-squares radial dispersion decay modeling: $T(r) = T_{\infty} + \Delta T_0 e^{-r / \lambda}$.
+4. **Verification & Testing (`tests/`)**:
+   * 9 comprehensive unit tests in `test_ingestion_offline.py` and `test_metrics.py` covering schema validity, fail-closed safeguards, index bounds, and decay curve fitting.
 
 ---
 
-## 5. Next Steps for Journal Manuscript Preparation
+## 5. What Remains for Journal Manuscript Submission
 
-1. **Seasonal Window Partitioning**: Run separate seasonal evaluations (Summer / Pre-Monsoon vs. Winter) to capture peak chiller load conditions.
-2. **Radial Decay Modeling**: Compute $T(r)$ at $100\text{m}$ intervals out to $2,000\text{m}$ to model the thermal plume decay function ($T(r) = T_{\infty} + \Delta T_0 e^{-r/\lambda}$).
-3. **Statistical Hypothesis Testing**: Run paired $t$-tests and Mann-Kendall trend tests across pre-construction (2016–2018) vs. operational (2020–2024) distributions.
-4. **Cartographic Figures**: Generate high-resolution GeoTIFF anomaly heatmaps with north arrows, scales, and publication-ready formatting.
+1. **Circular Zonal Buffer vs. Cadastral Boundary**:
+   * Facilities remain represented as 400m–600m circular disks. Cadastral parcel polygons should replace circular geometry to eliminate boundary leakage into adjacent non-DC industrial facilities.
+2. **UHI Industrial Decoupling & LULC Parity**:
+   * The reference ring must be masked for land-use/land-cover (LULC) parity (e.g. comparing industrial parcel to industrial baseline) to prevent background industrial bias from exaggerating or muting the data center thermal footprint.
+3. **Seasonal Window Partitioning**:
+   * Run separate seasonal evaluations (Summer / Pre-Monsoon vs. Winter) to capture peak chiller load conditions.
+4. **Statistical Hypothesis Testing**:
+   * Run paired $t$-tests and Mann-Kendall trend tests across pre-construction (2016–2018) vs. operational (2020–2024) distributions.
+5. **Publication Manuscript & Figures**:
+   * Generate publication-quality Cartopy/Matplotlib GeoTIFF heatmaps with north arrows and scale bars.
+   * Draft the peer-reviewed journal manuscript.
