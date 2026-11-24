@@ -1,0 +1,44 @@
+site_id,site_name,city,dcefi_v2_critic,severity_critic,rank_critic,dcefi_v2_entropy,rank_entropy,dcefi_v2_equal,rank_equal,mc_score_mean,mc_score_ci95_low,mc_score_ci95_high,mc_rank_mean,mc_rank_ci95_low,mc_rank_ci95_high,sub_thermal_anomaly,sub_canopy_depletion,sub_builtup_contrast,sub_albedo_deficit
+pdb_9628_mangalore,DeeNet Data Center Mangalore,Mangalore,73.26,High,1,78.69,1,82.88,1,73.36,61.56,84.59,1.9,1,6,0.9054,0.9918,1.0,0.4178
+hyd_madhapur_01,Hyderabad - HITEC City & Madhapur,Hyderabad,69.54,High,2,65.98,8,63.86,8,69.48,63.15,76.05,3.48,1,10,0.5824,0.6104,0.4932,0.8685
+chn_ambattur_01,Chennai - Ambattur Industrial Cluster,Chennai,67.58,High,3,73.76,2,73.94,2,67.63,58.57,77.15,3.93,2,8,1.0,0.7817,0.7291,0.4468
+pdb_9724_hyderabad,CtrlS Hyderabad DC2,Hyderabad,66.2,High,4,60.61,9,56.26,13,66.09,53.91,78.77,6.45,1,20,0.4704,0.345,0.4348,1.0
+pdb_4701_chennai,Netmagic Chennai,Chennai,65.94,High,5,68.59,5,68.46,6,65.96,62.12,70.11,5.14,4,6,0.8068,0.7059,0.6608,0.5648
+pdb_14355_chennai,CtrlS Chennai DC2,Chennai,65.56,High,6,69.4,4,68.58,5,65.57,60.43,71.53,5.81,3,8,0.8846,0.6903,0.6305,0.5377
+pdb_12447_lucknow,CtrlS Lucknow DC1,Lucknow,63.77,High,7,59.18,10,57.64,11,63.72,56.63,71.0,7.49,3,16,0.4584,0.5748,0.4447,0.8279
+pdb_2003_mumbai,Netmagic Vikhroli,Mumbai,63.13,High,8,68.32,6,71.63,4,63.22,52.32,73.59,7.52,3,12,0.8265,0.8867,0.8116,0.3404
+mum_rabale_01,Navi Mumbai - Rabale & Airoli DC Corridor,Navi Mumbai,62.74,High,9,71.12,3,73.89,3,62.84,48.51,76.38,8.11,2,16,0.9942,0.8684,0.8456,0.2476
+pdb_2464_mumbai,Sify Airoli-DC- Mumbai,Mumbai,62.57,High,10,66.49,7,67.12,7,62.61,56.11,69.09,8.41,7,11,0.8257,0.7425,0.6583,0.4584
+pdb_7866_kolkata,Sify-DLF-Kolkata,Kolkata,58.38,High,11,58.18,11,61.4,9,58.42,52.86,65.43,10.64,8,12,0.5251,0.849,0.6177,0.4642
+ncr_noida_sec132_01,Noida - Sector 132 / Expressway Corridor,Noida,57.65,High,12,53.75,13,56.43,12,57.65,51.18,62.6,11.18,6,18,0.3208,0.7114,0.6061,0.619
+pdb_1256_hyderabad,CtrlS Hyderabad DC1,Hyderabad,52.28,High,13,50.72,17,53.86,19,52.31,46.75,59.7,15.01,12,20,0.4094,0.8145,0.4896,0.441
+pdb_5554_noida,Netmagic Noida,Noida,52.26,High,14,52.99,14,55.66,16,52.3,46.92,58.56,14.66,13,18,0.5192,0.7505,0.5641,0.3926
+pdb_2468_chennai,Sify Tidel-DC- Chennai,Chennai,51.63,High,15,50.72,18,51.49,22,51.63,50.04,53.24,15.87,13,23,0.4592,0.5746,0.5093,0.5164
+pdb_1259_mumbai,CtrlS Mumbai DC1,Mumbai,50.54,High,16,51.66,16,55.79,15,50.6,42.44,60.09,17.08,12,24,0.4972,0.8468,0.5801,0.3075
+pdb_12580_patna,CtrlS Patna DC1,Patna,49.47,Moderate,17,52.54,15,53.46,20,49.51,44.27,54.51,18.69,13,25,0.6346,0.5885,0.5593,0.3559
+pdb_2411_noida,Sify Greenfort - Noida,Noida,48.92,Moderate,18,50.48,20,55.17,17,49.0,39.74,59.35,19.76,14,29,0.487,0.8558,0.6028,0.2611
+pdb_16803_ahmedabad,CtrlS Ahmedabad DC1,Ahmedabad,48.8,Moderate,19,48.43,22,49.7,24,48.82,46.89,51.18,19.7,16,25,0.4458,0.5765,0.5111,0.4545
+chn_siruseri_01,Chennai - Siruseri SIPCOT IT Corridor,Chennai,48.26,Moderate,20,53.97,12,60.58,10,48.39,31.93,64.91,20.58,8,37,0.6504,1.0,0.7244,0.0484
+pdb_10552_panvel__ra,YOTTA NM1,"Panvel, Raigad,",47.95,Moderate,21,47.88,23,49.5,25,47.97,44.27,52.73,21.18,18,26,0.4674,0.6659,0.4425,0.4043
+pdb_2046_mumbai,Bharti Airtel Mumbai,Mumbai,46.84,Moderate,22,43.4,26,46.85,26,46.86,40.26,52.54,22.22,16,29,0.2171,0.6449,0.54,0.472
+pdb_3941_noida,CtrlS Noida DC1,Noida,46.06,Moderate,23,47.12,25,50.38,23,46.11,40.32,52.47,23.97,21,28,0.4412,0.6613,0.5955,0.3172
+pdb_16133_bhubaneswa,CtrlS Bhubaneswar DC1,Bhubaneswar,44.68,Moderate,24,47.77,24,52.17,21,44.76,34.58,55.43,25.83,19,35,0.525,0.7932,0.5885,0.1799
+pdb_13846_greater_no,YOTTA D1,Greater Noida,43.97,Moderate,25,48.95,21,54.5,18,44.08,30.24,57.88,26.81,15,38,0.5843,0.8583,0.6637,0.0735
+pdb_6786_delhi,STTGDC DEL2,Delhi,43.56,Moderate,26,41.57,27,41.67,29,43.55,40.69,46.11,25.92,21,30,0.3468,0.4744,0.3582,0.4874
+pdb_14993_kolkata,CtrlS Kolkata DC1,Kolkata,43.09,Moderate,27,50.69,19,56.22,14,43.23,27.11,58.49,27.8,12,41,0.6817,0.7795,0.7875,0.0
+pdb_4035_delhi,Sify Okhla NewDelhi,Delhi,42.76,Moderate,28,40.2,29,37.8,34,42.71,36.47,49.1,26.77,15,37,0.347,0.2512,0.3162,0.5977
+pdb_6778_chennai,STTGDC CHN1,Chennai,42.71,Moderate,29,38.02,31,33.15,38,42.61,30.4,55.03,26.81,10,41,0.2877,0.0698,0.2121,0.7563
+pun_hinjawadi_01,Pune - Hinjawadi Rajiv Gandhi Infotech Park,Pune,41.13,Moderate,30,41.05,28,44.46,27,41.18,35.52,48.04,29.73,27,34,0.3463,0.6632,0.4808,0.2882
+pdb_1622_new_delhi,TATA Communications Delhi,New Delhi,39.93,Moderate,31,38.92,30,40.16,30,39.94,37.78,42.43,30.87,28,33,0.3295,0.4938,0.3983,0.3849
+pdb_6780_kolkata,STTGDC KOL1,Kolkata,39.65,Moderate,32,37.52,32,36.93,37,39.62,36.27,42.75,31.43,25,36,0.3209,0.4074,0.2767,0.472
+pdb_1772_pune,Web Werks Pune 1,Pune,39.5,Moderate,33,34.92,37,38.38,32,39.51,31.77,45.73,31.63,26,39,0.0896,0.5776,0.4348,0.4333
+pdb_3942_bangalore,CtrlS Bangalore DC1,Bangalore,39.06,Moderate,34,37.21,34,39.59,31,39.08,34.98,43.63,32.68,30,36,0.2564,0.5606,0.4031,0.3636
+pdb_9123_nanakaramg,Sify Global Delivery Center (Hyderabad),Nanakaramguda,38.02,Moderate,35,37.06,35,37.66,35,38.02,34.84,41.64,34.24,30,37,0.3517,0.519,0.272,0.3636
+pdb_7988_bangalore,Netmagic Bangalore DC02,Bangalore,37.88,Moderate,36,31.45,40,30.75,40,37.82,28.72,46.74,33.46,20,41,0.088,0.3521,0.1866,0.6035
+blr_whitefield_01,Bengaluru - Whitefield Export Promotion Industrial Park,Bengaluru,37.1,Moderate,37,36.98,36,37.09,36,37.1,35.48,38.85,35.71,32,38,0.3798,0.4356,0.3125,0.3559
+pdb_2006_chennai,Bharti Airtel Santhome,Chennai,35.57,Moderate,38,37.33,33,42.19,28,35.65,26.44,45.71,36.09,28,41,0.3477,0.6944,0.5199,0.1257
+mum_chandivali_01,Mumbai - Chandivali Tech Hub,Mumbai,32.28,Moderate,39,33.94,38,38.14,33,32.35,24.28,41.11,39.3,32,43,0.3224,0.6134,0.4699,0.1199
+pdb_554_mumbai,TATA Communications Mumbai,Mumbai,31.43,Moderate,40,26.86,42,29.49,41,31.43,24.28,36.91,39.89,36,43,0.0304,0.4564,0.3158,0.3772
+pdb_2497_chennai,Nxtra Data Chennai DC 1,Chennai,30.22,Moderate,41,31.92,39,32.5,39,30.24,26.24,34.45,40.63,37,43,0.3989,0.4252,0.2709,0.205
+pdb_1013_chennai,Reliance Chennai IDC,Chennai,28.74,Moderate,42,21.14,43,16.97,43,28.63,15.02,43.25,39.66,24,43,0.0,0.0,0.0,0.6789
+pdb_12733_indore,NIXI Indore,Indore,28.3,Moderate,43,28.52,41,28.84,42,28.3,27.54,29.12,41.91,39,43,0.2894,0.3103,0.291,0.2631

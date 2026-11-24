@@ -54,9 +54,10 @@ Thumbs.db
 ee-private-key*.json
 *.pem
 
-# Data & Raw Cache (Keep processed indicators, ignore raw heavy satellite rasters if downloaded)
+# Data & Raw Cache (Keep processed indicators, empirical outputs, and lightweight manifests; ignore heavy raw files & RPC caches)
 data/raw/*
 !data/raw/.gitkeep
+data/manifests/cache/
 
 # Jupyter Notebook checkpoints
 .ipynb_checkpoints
@@ -65,3 +66,13 @@ data/raw/*
 .pytest_cache/
 .coverage
 htmlcov/
+
+# LaTeX auxiliary build files
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk

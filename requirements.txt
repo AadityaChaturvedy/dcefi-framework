@@ -1,4 +1,7 @@
 # Core Geospatial & Earth Engine
 earthengine-api>=0.1.380
+numpy>=1.26.0
+scipy>=1.12.0
 pandas>=2.0.0
 requests>=2.31.0
+matplotlib>=3.8.0

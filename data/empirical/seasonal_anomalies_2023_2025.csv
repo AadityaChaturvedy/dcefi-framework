@@ -1,0 +1,173 @@
+site_id,site_name,city,season,n_scenes,delta_t_all_mean_c,delta_t_all_se_hac,delta_t_all_ci95_low,delta_t_all_ci95_high,delta_t_all_p_hac,delta_t_lulc_mean_c,era5_t2m_mean_c,era5_solar_wm2
+mum_rabale_01,Navi Mumbai - Rabale & Airoli DC Corridor,Navi Mumbai,Winter_DJF,30,3.3735,0.1273,3.1131,3.6339,7.0888149488593775e-22,1.5277,28.32,613.0
+mum_rabale_01,Navi Mumbai - Rabale & Airoli DC Corridor,Navi Mumbai,PreMonsoon_MAM,29,3.4284,0.1905,3.0382,3.8186,6.334367300371338e-17,1.0392,32.41,759.5
+mum_rabale_01,Navi Mumbai - Rabale & Airoli DC Corridor,Navi Mumbai,Monsoon_JJAS,3,3.8864,0.7854,0.5072,7.2655,0.03849484415614193,1.167,30.35,642.6
+mum_rabale_01,Navi Mumbai - Rabale & Airoli DC Corridor,Navi Mumbai,PostMonsoon_ON,17,4.1683,0.2932,3.5467,4.7899,1.705305415825069e-10,1.768,30.64,673.6
+mum_chandivali_01,Mumbai - Chandivali Tech Hub,Mumbai,Winter_DJF,30,-0.5562,0.067,-0.6933,-0.4192,3.762783452231312e-09,-1.4206,27.88,611.1
+mum_chandivali_01,Mumbai - Chandivali Tech Hub,Mumbai,PreMonsoon_MAM,27,-0.4913,0.1308,-0.7602,-0.2223,0.0008828222924868994,-1.3554,31.72,762.0
+mum_chandivali_01,Mumbai - Chandivali Tech Hub,Mumbai,Monsoon_JJAS,4,-0.5059,0.3725,-1.6915,0.6796,0.26754885404886064,-1.415,29.17,516.1
+mum_chandivali_01,Mumbai - Chandivali Tech Hub,Mumbai,PostMonsoon_ON,16,-0.1533,0.041,-0.2408,-0.0659,0.0019813155267882094,-1.457,30.33,670.3
+chn_ambattur_01,Chennai - Ambattur Industrial Cluster,Chennai,Winter_DJF,12,2.951,0.0753,2.7852,3.1168,3.6377110751151653e-13,2.5848,26.44,515.7
+chn_ambattur_01,Chennai - Ambattur Industrial Cluster,Chennai,PreMonsoon_MAM,17,3.5051,0.3068,2.8546,4.1555,4.181306847700414e-09,3.1355,31.62,667.8
+chn_ambattur_01,Chennai - Ambattur Industrial Cluster,Chennai,Monsoon_JJAS,16,4.2243,0.4097,3.3511,5.0976,3.3356066117766755e-08,3.4558,31.99,619.4
+chn_ambattur_01,Chennai - Ambattur Industrial Cluster,Chennai,PostMonsoon_ON,2,3.7496,0.8571,-7.141,14.6403,0.1430641656203598,3.1709,30.07,658.9
+chn_siruseri_01,Chennai - Siruseri SIPCOT IT Corridor,Chennai,Winter_DJF,17,1.3539,0.2049,0.9195,1.7883,6.0279650010878264e-06,0.6704,26.5,513.1
+chn_siruseri_01,Chennai - Siruseri SIPCOT IT Corridor,Chennai,PreMonsoon_MAM,20,0.7306,0.2552,0.1964,1.2647,0.009964750864967117,0.209,31.19,656.6
+chn_siruseri_01,Chennai - Siruseri SIPCOT IT Corridor,Chennai,Monsoon_JJAS,15,2.469,0.3119,1.8,3.138,1.5496849806397118e-06,1.6716,31.51,580.0
+chn_siruseri_01,Chennai - Siruseri SIPCOT IT Corridor,Chennai,PostMonsoon_ON,4,2.6243,0.7247,0.3178,4.9307,0.03622394433553913,1.4833,29.58,641.3
+blr_whitefield_01,Bengaluru - Whitefield Export Promotion Industrial Park,Bengaluru,Winter_DJF,20,-0.2146,0.0928,-0.4087,-0.0205,0.03205036478120629,-0.2074,24.71,762.2
+blr_whitefield_01,Bengaluru - Whitefield Export Promotion Industrial Park,Bengaluru,PreMonsoon_MAM,25,-0.1359,0.218,-0.5859,0.3141,0.5390127163907138,-0.1538,30.18,837.2
+blr_whitefield_01,Bengaluru - Whitefield Export Promotion Industrial Park,Bengaluru,Monsoon_JJAS,2,-1.4889,1.6351,-22.2646,19.2868,0.5297696484982986,-1.7094,26.51,749.9
+blr_whitefield_01,Bengaluru - Whitefield Export Promotion Industrial Park,Bengaluru,PostMonsoon_ON,9,0.5445,0.0666,0.391,0.698,3.723692446168435e-05,0.168,25.38,736.3
+hyd_madhapur_01,Hyderabad - HITEC City & Madhapur,Hyderabad,Winter_DJF,15,0.5691,0.0891,0.378,0.7601,1.6849005564540532e-05,0.7479,27.62,716.0
+hyd_madhapur_01,Hyderabad - HITEC City & Madhapur,Hyderabad,PreMonsoon_MAM,26,0.8981,0.1967,0.4929,1.3032,0.00011506664072884445,0.8823,33.12,827.4
+hyd_madhapur_01,Hyderabad - HITEC City & Madhapur,Hyderabad,Monsoon_JJAS,6,2.2052,0.413,1.1437,3.2668,0.003089086600512071,1.5339,29.73,731.0
+hyd_madhapur_01,Hyderabad - HITEC City & Madhapur,Hyderabad,PostMonsoon_ON,10,1.8333,0.1299,1.5395,2.127,1.9098830646850267e-07,1.2501,27.25,740.6
+ncr_noida_sec132_01,Noida - Sector 132 / Expressway Corridor,Noida,Winter_DJF,23,-0.9246,0.0632,-1.0557,-0.7934,8.2399433979863e-13,-1.1432,19.81,571.6
+ncr_noida_sec132_01,Noida - Sector 132 / Expressway Corridor,Noida,PreMonsoon_MAM,23,-0.0496,0.0948,-0.2461,0.1469,0.6060590550233791,-0.6992,32.34,817.9
+ncr_noida_sec132_01,Noida - Sector 132 / Expressway Corridor,Noida,Monsoon_JJAS,16,-0.5322,0.5791,-1.7666,0.7022,0.37267043139279993,-1.407,33.04,680.7
+ncr_noida_sec132_01,Noida - Sector 132 / Expressway Corridor,Noida,PostMonsoon_ON,20,-0.3272,0.0873,-0.5099,-0.1444,0.0013685551172199913,-0.9481,27.42,626.0
+pun_hinjawadi_01,Pune - Hinjawadi Rajiv Gandhi Infotech Park,Pune,Winter_DJF,27,-0.289,0.0958,-0.4859,-0.0921,0.005638730147829991,0.2383,26.53,639.6
+pun_hinjawadi_01,Pune - Hinjawadi Rajiv Gandhi Infotech Park,Pune,PreMonsoon_MAM,27,-0.8057,0.1045,-1.0205,-0.5908,3.530725244003179e-08,0.4284,32.21,775.3
+pun_hinjawadi_01,Pune - Hinjawadi Rajiv Gandhi Infotech Park,Pune,Monsoon_JJAS,2,-0.3268,1.4853,-19.1991,18.5454,0.862112873615115,0.3189,33.19,792.2
+pun_hinjawadi_01,Pune - Hinjawadi Rajiv Gandhi Infotech Park,Pune,PostMonsoon_ON,12,0.7973,0.3195,0.094,1.5006,0.029759575495300842,0.6256,26.97,714.5
+pdb_2411_noida,Sify Greenfort - Noida,Noida,Winter_DJF,23,0.1377,0.0698,-0.0069,0.2824,0.061011210318802384,0.0508,19.81,571.4
+pdb_2411_noida,Sify Greenfort - Noida,Noida,PreMonsoon_MAM,22,0.7202,0.0956,0.5214,0.9191,2.136258225899429e-07,0.1648,32.5,823.6
+pdb_2411_noida,Sify Greenfort - Noida,Noida,Monsoon_JJAS,15,0.9011,0.4774,-0.1229,1.9251,0.08000530670540677,0.0754,33.05,679.9
+pdb_2411_noida,Sify Greenfort - Noida,Noida,PostMonsoon_ON,20,0.5363,0.1238,0.2773,0.7954,0.0003576698982962452,-0.012,27.43,625.9
+pdb_2006_chennai,Bharti Airtel Santhome,Chennai,Winter_DJF,21,-0.1343,0.0624,-0.2644,-0.0041,0.04380479893900241,-0.3457,26.66,512.5
+pdb_2006_chennai,Bharti Airtel Santhome,Chennai,PreMonsoon_MAM,19,-0.4661,0.1077,-0.6924,-0.2399,0.000404404718839419,-0.8266,31.61,660.3
+pdb_2006_chennai,Bharti Airtel Santhome,Chennai,Monsoon_JJAS,17,-0.4509,0.1547,-0.7789,-0.1229,0.010139816013439867,-0.9765,31.96,619.1
+pdb_2006_chennai,Bharti Airtel Santhome,Chennai,PostMonsoon_ON,6,0.1184,0.3294,-0.7283,0.9651,0.7338521745860459,-0.3978,29.6,611.1
+pdb_554_mumbai,TATA Communications Mumbai,Mumbai,Winter_DJF,28,-2.17,0.1077,-2.391,-1.949,8.484182007895588e-18,-2.5097,27.49,608.8
+pdb_554_mumbai,TATA Communications Mumbai,Mumbai,PreMonsoon_MAM,28,-2.7673,0.1032,-2.9791,-2.5555,5.406692718417557e-21,-3.1694,31.0,761.4
+pdb_554_mumbai,TATA Communications Mumbai,Mumbai,Monsoon_JJAS,4,-0.0797,0.4334,-1.4591,1.2997,0.8658861403560133,-0.506,28.06,543.4
+pdb_554_mumbai,TATA Communications Mumbai,Mumbai,PostMonsoon_ON,16,-1.788,0.1163,-2.036,-1.5401,1.3736712746445562e-10,-2.2267,29.79,659.4
+pdb_1622_new_delhi,TATA Communications Delhi,New Delhi,Winter_DJF,41,-0.4099,0.032,-0.4746,-0.3452,9.967927752760722e-16,-0.6293,19.7,569.3
+pdb_1622_new_delhi,TATA Communications Delhi,New Delhi,PreMonsoon_MAM,46,-0.5266,0.0798,-0.6874,-0.3657,4.0690013408647244e-08,-1.2068,32.09,808.9
+pdb_1622_new_delhi,TATA Communications Delhi,New Delhi,Monsoon_JJAS,30,-0.2742,0.1209,-0.5215,-0.0268,0.03101749946974101,-1.3595,33.98,729.4
+pdb_1622_new_delhi,TATA Communications Delhi,New Delhi,PostMonsoon_ON,31,-0.3436,0.1162,-0.5809,-0.1063,0.006006291597034355,-1.0393,27.78,633.4
+pdb_1256_hyderabad,CtrlS Hyderabad DC1,Hyderabad,Winter_DJF,9,-0.4685,0.0709,-0.6319,-0.3051,0.00016718689601619014,-0.2359,29.0,733.5
+pdb_1256_hyderabad,CtrlS Hyderabad DC1,Hyderabad,PreMonsoon_MAM,25,-0.2637,0.1026,-0.4754,-0.052,0.016754514377215635,-0.2042,33.17,826.5
+pdb_1256_hyderabad,CtrlS Hyderabad DC1,Hyderabad,Monsoon_JJAS,6,1.0733,0.8018,-0.9878,3.1343,0.23832955236041736,0.5055,29.75,730.5
+pdb_1256_hyderabad,CtrlS Hyderabad DC1,Hyderabad,PostMonsoon_ON,10,0.8116,0.1557,0.4594,1.1638,0.0005541693493835398,0.3914,27.27,740.7
+pdb_1259_mumbai,CtrlS Mumbai DC1,Mumbai,Winter_DJF,29,0.6326,0.1204,0.386,0.8792,1.3815696508615947e-05,-0.5695,28.3,614.1
+pdb_1259_mumbai,CtrlS Mumbai DC1,Mumbai,PreMonsoon_MAM,25,0.53,0.1422,0.2365,0.8236,0.001048621412792978,-0.8289,32.28,771.3
+pdb_1259_mumbai,CtrlS Mumbai DC1,Mumbai,Monsoon_JJAS,5,-1.0306,0.5789,-2.6379,0.5766,0.14960766914233498,-2.2584,29.44,572.5
+pdb_1259_mumbai,CtrlS Mumbai DC1,Mumbai,PostMonsoon_ON,16,1.1664,0.1402,0.8675,1.4652,5.30517219635581e-07,-0.6648,30.68,673.9
+pdb_2468_chennai,Sify Tidel-DC- Chennai,Chennai,Winter_DJF,20,0.0349,0.0825,-0.1379,0.2076,0.6775578784958166,-0.9375,26.6,503.2
+pdb_2468_chennai,Sify Tidel-DC- Chennai,Chennai,PreMonsoon_MAM,19,0.6898,0.1928,0.2848,1.0948,0.002148319408017053,-0.4981,31.57,659.8
+pdb_2468_chennai,Sify Tidel-DC- Chennai,Chennai,Monsoon_JJAS,16,0.4737,0.2002,0.047,0.9004,0.03185354835612388,-0.9236,31.95,617.6
+pdb_2468_chennai,Sify Tidel-DC- Chennai,Chennai,PostMonsoon_ON,5,0.2099,0.3157,-0.6666,1.0865,0.5424846440171532,-1.3149,29.77,637.5
+pdb_3941_noida,CtrlS Noida DC1,Noida,Winter_DJF,24,-0.0744,0.0365,-0.15,0.0012,0.053355545639742645,0.1522,19.56,569.8
+pdb_3941_noida,CtrlS Noida DC1,Noida,PreMonsoon_MAM,25,0.2224,0.1719,-0.1323,0.5772,0.2079216888437334,0.1142,32.48,803.7
+pdb_3941_noida,CtrlS Noida DC1,Noida,Monsoon_JJAS,17,0.8224,0.1244,0.5587,1.086,5.982035193909461e-06,0.2444,33.29,706.6
+pdb_3941_noida,CtrlS Noida DC1,Noida,PostMonsoon_ON,19,0.2537,0.1024,0.0385,0.4688,0.023418970763893755,0.0903,27.53,626.7
+pdb_6780_kolkata,STTGDC KOL1,Kolkata,Winter_DJF,52,-0.3771,0.0295,-0.4362,-0.318,1.4839077789227994e-17,-0.521,23.46,561.8
+pdb_6780_kolkata,STTGDC KOL1,Kolkata,PreMonsoon_MAM,35,-0.4509,0.1135,-0.6816,-0.2202,0.0003502689206643443,-0.7761,32.32,720.3
+pdb_6780_kolkata,STTGDC KOL1,Kolkata,Monsoon_JJAS,9,-0.1715,0.2171,-0.6722,0.3291,0.4522277041570881,-0.5349,33.16,713.9
+pdb_6780_kolkata,STTGDC KOL1,Kolkata,PostMonsoon_ON,26,-0.7195,0.0704,-0.8644,-0.5745,2.0492710436865064e-10,-0.9647,27.95,589.2
+pdb_3942_bangalore,CtrlS Bangalore DC1,Bangalore,Winter_DJF,21,-0.8351,0.0475,-0.934,-0.7361,1.222884896397295e-13,-1.1866,25.01,758.9
+pdb_3942_bangalore,CtrlS Bangalore DC1,Bangalore,PreMonsoon_MAM,20,-0.9099,0.0843,-1.0864,-0.7334,1.5221537791683365e-09,-1.4717,30.6,852.8
+pdb_3942_bangalore,CtrlS Bangalore DC1,Bangalore,Monsoon_JJAS,2,-1.6993,1.1277,-16.0279,12.6292,0.37298017427908636,-2.4937,25.7,825.8
+pdb_3942_bangalore,CtrlS Bangalore DC1,Bangalore,PostMonsoon_ON,8,-0.4854,0.2425,-1.0589,0.0881,0.08545638560720711,-1.1558,25.92,786.9
+pdb_2046_mumbai,Bharti Airtel Mumbai,Mumbai,Winter_DJF,29,-1.1651,0.0818,-1.3327,-0.9975,2.379692961970693e-14,-1.5886,27.61,609.0
+pdb_2046_mumbai,Bharti Airtel Mumbai,Mumbai,PreMonsoon_MAM,31,-1.4159,0.1369,-1.6955,-1.1363,2.0753673412197228e-11,-1.9167,31.26,753.7
+pdb_2046_mumbai,Bharti Airtel Mumbai,Mumbai,Monsoon_JJAS,5,-0.1126,0.9064,-2.6291,2.4039,0.9071079466359553,-0.7595,28.89,561.9
+pdb_2046_mumbai,Bharti Airtel Mumbai,Mumbai,PostMonsoon_ON,17,-0.6042,0.0882,-0.7912,-0.4172,3.916203788510336e-06,-1.1943,29.92,657.0
+pdb_6778_chennai,STTGDC CHN1,Chennai,Winter_DJF,20,-0.5464,0.1141,-0.7852,-0.3076,0.00012773077534077948,-0.5845,26.58,512.2
+pdb_6778_chennai,STTGDC CHN1,Chennai,PreMonsoon_MAM,19,-0.3675,0.1488,-0.6801,-0.0549,0.023746438372609913,-0.5037,31.6,662.3
+pdb_6778_chennai,STTGDC CHN1,Chennai,Monsoon_JJAS,15,-1.1196,0.1976,-1.5434,-0.6958,5.8221364498522935e-05,-1.3214,31.97,621.3
+pdb_6778_chennai,STTGDC CHN1,Chennai,PostMonsoon_ON,8,-0.7406,0.4744,-1.8625,0.3813,0.1625024450730995,-0.8874,29.19,569.9
+pdb_6786_delhi,STTGDC DEL2,Delhi,Winter_DJF,36,-0.2631,0.0401,-0.3446,-0.1816,1.4368384424090487e-07,-0.3639,19.41,551.1
+pdb_6786_delhi,STTGDC DEL2,Delhi,PreMonsoon_MAM,34,-0.6012,0.0748,-0.7533,-0.4491,2.804656606365432e-09,-0.9859,32.3,810.2
+pdb_6786_delhi,STTGDC DEL2,Delhi,Monsoon_JJAS,28,-0.1562,0.1372,-0.4378,0.1253,0.2648450250304445,-0.8221,33.53,727.7
+pdb_6786_delhi,STTGDC DEL2,Delhi,PostMonsoon_ON,29,-0.1344,0.051,-0.2388,-0.03,0.013499123193542836,-0.5386,27.82,637.6
+pdb_14993_kolkata,CtrlS Kolkata DC1,Kolkata,Winter_DJF,26,1.8122,0.2876,1.2199,2.4045,1.3578809543301903e-06,1.5403,23.47,563.0
+pdb_14993_kolkata,CtrlS Kolkata DC1,Kolkata,PreMonsoon_MAM,21,2.4455,0.2209,1.9848,2.9063,5.556502394405693e-10,1.7829,32.5,726.3
+pdb_14993_kolkata,CtrlS Kolkata DC1,Kolkata,Monsoon_JJAS,7,1.2269,0.5954,-0.2301,2.6838,0.0849971396461473,-0.1698,32.47,689.0
+pdb_14993_kolkata,CtrlS Kolkata DC1,Kolkata,PostMonsoon_ON,12,0.4767,0.1666,0.1101,0.8433,0.015465046982666325,-0.2928,27.88,607.0
+pdb_2464_mumbai,Sify Airoli-DC- Mumbai,Mumbai,Winter_DJF,30,2.0609,0.0926,1.8715,2.2502,8.853682999674208e-20,0.2995,28.34,612.5
+pdb_2464_mumbai,Sify Airoli-DC- Mumbai,Mumbai,PreMonsoon_MAM,28,2.7103,0.1795,2.342,3.0785,1.0961685057275488e-14,0.5129,32.44,758.5
+pdb_2464_mumbai,Sify Airoli-DC- Mumbai,Mumbai,Monsoon_JJAS,6,4.6384,1.3361,1.2037,8.073,0.01782077091992052,2.3954,29.64,581.7
+pdb_2464_mumbai,Sify Airoli-DC- Mumbai,Mumbai,PostMonsoon_ON,18,2.5233,0.135,2.2386,2.8081,8.983282775673071e-13,0.2028,30.53,667.5
+pdb_5554_noida,Netmagic Noida,Noida,Winter_DJF,22,0.3968,0.0415,0.3106,0.4831,4.191085629744263e-09,0.448,19.89,576.4
+pdb_5554_noida,Netmagic Noida,Noida,PreMonsoon_MAM,23,0.8539,0.0983,0.6501,1.0578,1.465321535294122e-08,0.7324,31.91,797.8
+pdb_5554_noida,Netmagic Noida,Noida,Monsoon_JJAS,12,1.0077,0.2406,0.478,1.5373,0.001517046429872588,0.7318,33.94,737.8
+pdb_5554_noida,Netmagic Noida,Noida,PostMonsoon_ON,19,0.8062,0.0877,0.622,0.9904,3.193551933474308e-08,0.6999,27.19,621.9
+pdb_10552_panvel__ra,YOTTA NM1,"Panvel, Raigad,",Winter_DJF,62,0.5449,0.0813,0.3824,0.7074,7.4497263585960445e-09,0.1662,28.47,614.5
+pdb_10552_panvel__ra,YOTTA NM1,"Panvel, Raigad,",PreMonsoon_MAM,57,-0.5036,0.1058,-0.7155,-0.2918,1.395158791129986e-05,-0.4858,32.46,767.7
+pdb_10552_panvel__ra,YOTTA NM1,"Panvel, Raigad,",Monsoon_JJAS,6,1.2956,1.1717,-1.7162,4.3075,0.3191550181542186,0.7182,30.07,593.3
+pdb_10552_panvel__ra,YOTTA NM1,"Panvel, Raigad,",PostMonsoon_ON,32,1.6716,0.1638,1.3376,2.0056,1.9603803159990285e-11,0.2421,30.19,674.1
+pdb_12580_patna,CtrlS Patna DC1,Patna,Winter_DJF,23,1.3078,0.0638,1.1754,1.4402,8.067506465837323e-16,1.3105,20.77,507.5
+pdb_12580_patna,CtrlS Patna DC1,Patna,PreMonsoon_MAM,22,1.6106,0.0832,1.4375,1.7837,7.241582141441195e-15,1.3829,32.32,738.8
+pdb_12580_patna,CtrlS Patna DC1,Patna,Monsoon_JJAS,14,1.2053,0.5425,0.0334,2.3772,0.0446620258562177,0.6933,33.76,649.5
+pdb_12580_patna,CtrlS Patna DC1,Patna,PostMonsoon_ON,18,1.5238,0.0801,1.3549,1.6927,6.711555813088976e-13,1.3163,26.96,564.3
+pdb_2003_mumbai,Netmagic Vikhroli,Mumbai,Winter_DJF,30,2.2238,0.106,2.007,2.4405,4.454825825382465e-19,-0.8692,27.92,610.9
+pdb_2003_mumbai,Netmagic Vikhroli,Mumbai,PreMonsoon_MAM,23,3.4114,0.1237,3.1548,3.668,1.484179902294173e-18,-0.2945,31.98,768.8
+pdb_2003_mumbai,Netmagic Vikhroli,Mumbai,Monsoon_JJAS,4,0.8437,1.1149,-2.7044,4.3918,0.5042027243208332,-1.8042,29.23,518.2
+pdb_2003_mumbai,Netmagic Vikhroli,Mumbai,PostMonsoon_ON,16,2.4773,0.1577,2.1412,2.8134,1.0088875752335407e-10,-0.9022,30.44,671.2
+pdb_12447_lucknow,CtrlS Lucknow DC1,Lucknow,Winter_DJF,17,0.0562,0.0454,-0.0399,0.1524,0.23286076028756814,0.1299,21.91,622.8
+pdb_12447_lucknow,CtrlS Lucknow DC1,Lucknow,PreMonsoon_MAM,25,0.3722,0.0661,0.2359,0.5086,8.450395070090102e-06,0.3216,32.76,840.2
+pdb_12447_lucknow,CtrlS Lucknow DC1,Lucknow,Monsoon_JJAS,11,0.7548,0.3957,-0.1268,1.6365,0.08553426635497587,0.4008,35.25,729.9
+pdb_12447_lucknow,CtrlS Lucknow DC1,Lucknow,PostMonsoon_ON,15,0.4343,0.0666,0.2914,0.5772,1.360171913549956e-05,0.2102,28.05,670.5
+pdb_2497_chennai,Nxtra Data Chennai DC 1,Chennai,Winter_DJF,15,0.0929,0.1097,-0.1423,0.3281,0.4112139974088354,-0.6345,26.38,506.9
+pdb_2497_chennai,Nxtra Data Chennai DC 1,Chennai,PreMonsoon_MAM,20,-0.1164,0.188,-0.5099,0.2771,0.5431320467507972,-0.5603,31.08,654.5
+pdb_2497_chennai,Nxtra Data Chennai DC 1,Chennai,Monsoon_JJAS,17,-0.0575,0.3981,-0.9014,0.7864,0.8870074316439042,-0.9046,31.47,583.3
+pdb_2497_chennai,Nxtra Data Chennai DC 1,Chennai,PostMonsoon_ON,3,0.8488,0.2755,-0.3366,2.0342,0.09116818972147726,-0.229,29.46,631.5
+pdb_13846_greater_no,YOTTA D1,Greater Noida,Winter_DJF,23,0.8983,0.1374,0.6132,1.1833,1.4213400624660275e-06,0.3342,19.81,572.5
+pdb_13846_greater_no,YOTTA D1,Greater Noida,PreMonsoon_MAM,23,1.7933,0.2206,1.3358,2.2508,4.5174634160137874e-08,0.6823,31.78,792.9
+pdb_13846_greater_no,YOTTA D1,Greater Noida,Monsoon_JJAS,13,1.4617,0.6072,0.1387,2.7848,0.033084312588177754,-0.0792,33.75,730.7
+pdb_13846_greater_no,YOTTA D1,Greater Noida,PostMonsoon_ON,19,0.3583,0.0812,0.1877,0.5288,0.00033568626850162027,-0.2026,27.42,627.1
+pdb_14355_chennai,CtrlS Chennai DC2,Chennai,Winter_DJF,11,2.935,0.1854,2.522,3.3481,2.079163632125225e-08,2.6217,26.4,522.6
+pdb_14355_chennai,CtrlS Chennai DC2,Chennai,PreMonsoon_MAM,17,2.4179,0.2747,1.8356,3.0002,1.5700797879148508e-07,2.1138,31.77,668.7
+pdb_14355_chennai,CtrlS Chennai DC2,Chennai,Monsoon_JJAS,15,3.9094,0.1375,3.6146,4.2042,8.707311685647219e-14,3.2902,32.09,621.4
+pdb_14355_chennai,CtrlS Chennai DC2,Chennai,PostMonsoon_ON,4,1.3805,1.0048,-1.8173,4.5783,0.2631348590599724,0.9496,28.7,553.7
+pdb_9123_nanakaramg,Sify Global Delivery Center (Hyderabad),Nanakaramguda,Winter_DJF,10,-1.0694,0.0836,-1.2587,-0.8802,4.4802486366019375e-07,-0.5843,28.76,731.0
+pdb_9123_nanakaramg,Sify Global Delivery Center (Hyderabad),Nanakaramguda,PreMonsoon_MAM,26,-0.6355,0.1643,-0.9739,-0.2971,0.0006951626049494267,-0.4933,33.16,822.4
+pdb_9123_nanakaramg,Sify Global Delivery Center (Hyderabad),Nanakaramguda,Monsoon_JJAS,8,1.2031,0.2243,0.6727,1.7335,0.0010489642885565152,0.5551,29.15,701.1
+pdb_9123_nanakaramg,Sify Global Delivery Center (Hyderabad),Nanakaramguda,PostMonsoon_ON,10,0.2943,0.1751,-0.1019,0.6905,0.12718322539295507,-0.3121,27.31,740.5
+pdb_7988_bangalore,Netmagic Bangalore DC02,Bangalore,Winter_DJF,22,-1.7604,0.2018,-2.1801,-1.3407,2.005268913586479e-08,-1.6568,24.85,762.4
+pdb_7988_bangalore,Netmagic Bangalore DC02,Bangalore,PreMonsoon_MAM,25,-2.3243,0.3567,-3.0606,-1.5881,9.719375375799743e-07,-2.0737,30.01,842.8
+pdb_7988_bangalore,Netmagic Bangalore DC02,Bangalore,Monsoon_JJAS,3,-0.9707,0.0857,-1.3394,-0.602,0.007702755326218325,-1.484,26.11,728.6
+pdb_7988_bangalore,Netmagic Bangalore DC02,Bangalore,PostMonsoon_ON,8,-0.9719,0.4661,-2.0741,0.1302,0.07550088547275853,-1.7606,25.76,751.0
+pdb_7866_kolkata,Sify-DLF-Kolkata,Kolkata,Winter_DJF,31,0.095,0.04,0.0133,0.1767,0.02419703288094209,-0.1971,23.52,564.0
+pdb_7866_kolkata,Sify-DLF-Kolkata,Kolkata,PreMonsoon_MAM,23,0.8596,0.1276,0.5951,1.1242,8.992418492613773e-07,0.0112,32.74,732.3
+pdb_7866_kolkata,Sify-DLF-Kolkata,Kolkata,Monsoon_JJAS,13,2.2048,0.7815,0.502,3.9077,0.015427529453081377,1.2689,32.15,644.3
+pdb_7866_kolkata,Sify-DLF-Kolkata,Kolkata,PostMonsoon_ON,18,0.7784,0.0892,0.5901,0.9667,1.1046477255403296e-07,0.0057,28.01,593.6
+pdb_4701_chennai,Netmagic Chennai,Chennai,Winter_DJF,11,2.0166,0.1191,1.7511,2.282,1.0895070245716992e-08,1.5343,26.23,519.2
+pdb_4701_chennai,Netmagic Chennai,Chennai,PreMonsoon_MAM,17,2.3482,0.2589,1.7994,2.8971,1.0486902439516668e-07,1.8585,31.86,669.5
+pdb_4701_chennai,Netmagic Chennai,Chennai,Monsoon_JJAS,18,2.8218,0.4401,1.8934,3.7502,6.435509430713907e-06,1.7639,31.97,617.6
+pdb_4701_chennai,Netmagic Chennai,Chennai,PostMonsoon_ON,4,2.5175,0.1397,2.0728,2.9622,0.00037305182437851527,1.8114,29.03,554.9
+pdb_1013_chennai,Reliance Chennai IDC,Chennai,Winter_DJF,11,-1.8171,0.11,-2.0622,-1.5719,1.3832656513689949e-08,-1.9399,26.72,522.9
+pdb_1013_chennai,Reliance Chennai IDC,Chennai,PreMonsoon_MAM,17,-2.5969,0.2054,-3.0322,-2.1615,9.606010626602548e-10,-2.7619,31.77,666.6
+pdb_1013_chennai,Reliance Chennai IDC,Chennai,Monsoon_JJAS,16,-2.6616,0.1848,-3.0555,-2.2676,3.4513027412745335e-10,-2.9378,32.06,624.0
+pdb_1013_chennai,Reliance Chennai IDC,Chennai,PostMonsoon_ON,5,-1.9998,0.7095,-3.9698,-0.0299,0.04789854208126875,-2.1921,28.99,540.4
+pdb_16133_bhubaneswa,CtrlS Bhubaneswar DC1,Bhubaneswar,Winter_DJF,47,0.321,0.0485,0.2233,0.4186,3.42935828270874e-08,-0.0645,25.06,545.4
+pdb_16133_bhubaneswa,CtrlS Bhubaneswar DC1,Bhubaneswar,PreMonsoon_MAM,50,0.829,0.1577,0.512,1.1459,3.203622363787343e-06,0.1804,32.67,711.6
+pdb_16133_bhubaneswa,CtrlS Bhubaneswar DC1,Bhubaneswar,Monsoon_JJAS,16,1.0964,0.6135,-0.2112,2.4039,0.09412451106998612,-0.7979,32.45,660.0
+pdb_16133_bhubaneswa,CtrlS Bhubaneswar DC1,Bhubaneswar,PostMonsoon_ON,24,1.3017,0.1178,1.058,1.5454,1.1261929173432546e-10,-0.4118,28.07,607.0
+pdb_9628_mangalore,DeeNet Data Center Mangalore,Mangalore,Winter_DJF,53,2.9066,0.1049,2.6962,3.1171,8.140936952369948e-33,1.2101,29.82,687.7
+pdb_9628_mangalore,DeeNet Data Center Mangalore,Mangalore,PreMonsoon_MAM,29,3.17,0.1971,2.7662,3.5738,1.12935924323494e-15,1.3114,32.07,772.4
+pdb_9628_mangalore,DeeNet Data Center Mangalore,Mangalore,Monsoon_JJAS,4,0.9909,1.0774,-2.4378,4.4197,0.42552210885806285,-0.9328,27.48,543.0
+pdb_9628_mangalore,DeeNet Data Center Mangalore,Mangalore,PostMonsoon_ON,15,3.8836,0.5357,2.7345,5.0327,4.230773523619598e-06,1.5474,28.77,676.3
+pdb_12733_indore,NIXI Indore,Indore,Winter_DJF,25,-0.4183,0.0551,-0.5319,-0.3047,7.759982059523093e-08,-0.5608,24.03,623.4
+pdb_12733_indore,NIXI Indore,Indore,PreMonsoon_MAM,28,-0.8258,0.1163,-1.0643,-0.5872,1.2300912244972196e-07,-0.8838,33.34,799.6
+pdb_12733_indore,NIXI Indore,Indore,Monsoon_JJAS,6,-0.5706,0.2974,-1.3351,0.1939,0.11311547825007161,-0.8515,31.65,703.8
+pdb_12733_indore,NIXI Indore,Indore,PostMonsoon_ON,14,-0.7235,0.0804,-0.8972,-0.5499,6.010553427236293e-07,-0.9523,28.11,675.5
+pdb_1772_pune,Web Werks Pune 1,Pune,Winter_DJF,26,-1.8052,0.1271,-2.067,-1.5435,1.787037017125172e-13,-1.4842,26.53,639.4
+pdb_1772_pune,Web Werks Pune 1,Pune,PreMonsoon_MAM,27,-2.8669,0.1279,-3.1297,-2.604,1.5650733249378005e-18,-1.9365,32.19,775.2
+pdb_1772_pune,Web Werks Pune 1,Pune,Monsoon_JJAS,3,-0.0185,1.4667,-6.3293,6.2923,0.991087373623678,-0.2412,30.75,760.7
+pdb_1772_pune,Web Werks Pune 1,Pune,PostMonsoon_ON,13,-0.219,0.3184,-0.9128,0.4747,0.5046084915564647,-0.6675,27.06,713.3
+pdb_4035_delhi,Sify Okhla NewDelhi,Delhi,Winter_DJF,26,-0.0565,0.0449,-0.149,0.0359,0.21942204633239107,-0.1871,19.22,556.9
+pdb_4035_delhi,Sify Okhla NewDelhi,Delhi,PreMonsoon_MAM,25,-0.3881,0.0933,-0.5806,-0.1955,0.0003517097380087853,-1.0199,32.64,818.8
+pdb_4035_delhi,Sify Okhla NewDelhi,Delhi,Monsoon_JJAS,19,-0.3952,0.2014,-0.8184,0.0279,0.0653870260334979,-1.2464,32.99,721.4
+pdb_4035_delhi,Sify Okhla NewDelhi,Delhi,PostMonsoon_ON,19,-0.4195,0.0555,-0.536,-0.3029,5.447866191792042e-07,-0.8986,27.45,634.2
+pdb_9724_hyderabad,CtrlS Hyderabad DC2,Hyderabad,Winter_DJF,15,0.5113,0.0677,0.3661,0.6564,2.6449420178057885e-06,0.6401,27.66,716.0
+pdb_9724_hyderabad,CtrlS Hyderabad DC2,Hyderabad,PreMonsoon_MAM,26,0.4196,0.1444,0.1222,0.717,0.007562304919172942,0.3844,33.15,827.4
+pdb_9724_hyderabad,CtrlS Hyderabad DC2,Hyderabad,Monsoon_JJAS,7,0.1806,0.2966,-0.545,0.9063,0.5648256521382304,-0.4945,29.58,722.0
+pdb_9724_hyderabad,CtrlS Hyderabad DC2,Hyderabad,PostMonsoon_ON,10,0.5722,0.0371,0.4882,0.6561,8.889825927150175e-08,0.0132,27.27,740.6
+pdb_16803_ahmedabad,CtrlS Ahmedabad DC1,Ahmedabad,Winter_DJF,60,0.5019,0.1342,0.2333,0.7705,0.00041914522863270294,0.1198,24.25,570.2
+pdb_16803_ahmedabad,CtrlS Ahmedabad DC1,Ahmedabad,PreMonsoon_MAM,57,0.6099,0.1078,0.394,0.8258,5.410757588771922e-07,0.5448,33.12,783.0
+pdb_16803_ahmedabad,CtrlS Ahmedabad DC1,Ahmedabad,Monsoon_JJAS,15,-0.4556,0.2574,-1.0077,0.0965,0.0985237434071377,-1.1651,32.01,631.9
+pdb_16803_ahmedabad,CtrlS Ahmedabad DC1,Ahmedabad,PostMonsoon_ON,36,-0.2449,0.1621,-0.574,0.0841,0.13975627769463797,-0.8111,29.14,645.7

@@ -1,0 +1,44 @@
+site_id,site_name,city,fit_status,delta_t0_c,decay_length_m,t_ambient_c,r_squared,rmse_c,decay_length_ci95,exposed_pop_within_lambda,ring_0_150_c,ring_150_300_c,ring_300_500_c,ring_500_750_c,ring_750_1000_c,ring_1000_1500_c,ring_1500_2500_c,ring_2500_4000_c
+mum_rabale_01,Navi Mumbai - Rabale & Airoli DC Corridor,Navi Mumbai,success,6.66,2601.7,34.63,0.891,0.513,"[0.0, np.float64(11511.2)]",73144.5,40.377,40.701,40.723,40.793,39.606,38.193,37.291,36.739
+mum_chandivali_01,Mumbai - Chandivali Tech Hub,Mumbai,non_decaying_profile,0.0,0.0,38.12,0.0,0.283,,,37.777,38.194,38.726,38.121,37.818,38.133,38.393,38.125
+chn_ambattur_01,Chennai - Ambattur Industrial Cluster,Chennai,success,4.59,2324.6,38.27,0.911,0.332,"[0.0, np.float64(7804.5)]",102327.3,43.186,42.41,41.714,41.503,41.318,41.569,40.295,39.312
+chn_siruseri_01,Chennai - Siruseri SIPCOT IT Corridor,Chennai,success,1.84,927.1,37.68,0.985,0.067,"[np.float64(541.8), np.float64(1312.5)]",10945.0,39.276,39.196,38.992,38.572,38.329,38.138,37.894,37.751
+blr_whitefield_01,Bengaluru - Whitefield Export Promotion Industrial Park,Bengaluru,non_decaying_profile,0.0,0.0,34.87,0.0,0.378,,,34.297,34.762,35.2,35.059,34.782,34.104,34.232,34.867
+hyd_madhapur_01,Hyderabad - HITEC City & Madhapur,Hyderabad,success,2.31,6000.0,35.48,0.438,0.329,"[0.0, np.float64(130828.2)]",,38.21,37.301,37.111,37.489,37.693,37.663,37.304,36.609
+ncr_noida_sec132_01,Noida - Sector 132 / Expressway Corridor,Noida,non_decaying_profile,0.0,0.0,32.79,0.0,0.303,,,32.059,32.618,32.989,33.034,33.004,32.747,32.541,32.786
+pun_hinjawadi_01,Pune - Hinjawadi Rajiv Gandhi Infotech Park,Pune,success,5.95,40.0,37.81,0.381,0.403,"[0.0, np.float64(789.4)]",,38.729,37.755,36.931,37.35,37.918,38.056,38.229,38.051
+pdb_2411_noida,Sify Greenfort - Noida,Noida,success,0.96,998.8,32.63,0.718,0.178,"[0.0, np.float64(3336.9)]",45986.4,33.303,33.466,33.566,33.184,32.867,32.926,32.509,32.828
+pdb_2006_chennai,Bharti Airtel Santhome,Chennai,non_decaying_profile,0.0,0.0,38.51,0.0,0.454,,,37.939,37.336,37.374,38.498,38.176,37.788,37.418,38.514
+pdb_554_mumbai,TATA Communications Mumbai,Mumbai,non_decaying_profile,0.0,0.0,37.38,0.0,0.833,,,35.134,35.156,35.418,35.392,35.872,37.091,36.529,37.378
+pdb_1622_new_delhi,TATA Communications Delhi,New Delhi,non_decaying_profile,0.0,0.0,32.78,0.0,0.123,,,32.776,32.963,33.002,32.631,32.784,32.733,32.962,32.785
+pdb_1256_hyderabad,CtrlS Hyderabad DC1,Hyderabad,success,2.09,6000.0,35.69,0.741,0.161,"[0.0, np.float64(60842.8)]",111525.4,37.756,37.519,37.525,37.96,37.58,37.376,37.145,36.881
+pdb_1259_mumbai,CtrlS Mumbai DC1,Mumbai,success,3.36,6000.0,35.94,0.712,0.281,"[0.0, np.float64(75068.6)]",73450.1,39.08,39.058,39.136,39.302,39.399,38.331,38.141,37.985
+pdb_2468_chennai,Sify Tidel-DC- Chennai,Chennai,non_decaying_profile,0.0,0.0,37.86,0.0,0.256,,,37.743,37.402,37.604,37.386,37.387,37.072,37.149,37.863
+pdb_3941_noida,CtrlS Noida DC1,Noida,success,0.91,495.8,33.02,0.671,0.188,"[0.0, np.float64(1576.6)]",11433.6,33.655,33.871,33.52,32.864,33.25,33.11,33.072,33.015
+pdb_6780_kolkata,STTGDC KOL1,Kolkata,non_decaying_profile,0.0,0.0,34.74,0.0,0.573,,,34.199,34.036,34.288,35.343,35.524,35.525,35.1,34.741
+pdb_3942_bangalore,CtrlS Bangalore DC1,Bangalore,non_decaying_profile,0.0,0.0,34.1,0.0,0.502,,,32.73,33.597,33.173,33.132,32.891,33.431,34.211,34.098
+pdb_2046_mumbai,Bharti Airtel Mumbai,Mumbai,non_decaying_profile,0.0,0.0,38.23,0.0,0.484,,,37.405,36.977,36.385,37.112,37.31,37.032,37.116,38.231
+pdb_6778_chennai,STTGDC CHN1,Chennai,non_decaying_profile,0.0,0.0,39.33,0.0,0.706,,,38.108,38.112,38.163,38.909,39.865,39.792,39.47,39.328
+pdb_6786_delhi,STTGDC DEL2,Delhi,success,0.91,141.7,32.43,0.457,0.189,"[0.0, np.float64(612.4)]",,32.942,32.746,32.347,32.19,32.61,32.397,32.264,32.784
+pdb_14993_kolkata,CtrlS Kolkata DC1,Kolkata,success,1.82,641.0,32.75,0.857,0.221,"[0.0, np.float64(1498.8)]",6017.8,34.477,33.776,33.705,33.588,33.529,32.728,32.581,32.99
+pdb_2464_mumbai,Sify Airoli-DC- Mumbai,Mumbai,success,4.89,2459.9,35.63,0.764,0.616,"[0.0, np.float64(17946.6)]",67628.4,39.456,40.038,40.229,40.288,39.453,37.826,37.106,37.185
+pdb_5554_noida,Netmagic Noida,Noida,success,1.39,3328.9,32.62,0.859,0.108,"[0.0, np.float64(15287.2)]",186506.9,33.95,33.816,33.874,33.922,33.829,33.383,33.345,33.175
+pdb_10552_panvel__ra,YOTTA NM1,"Panvel, Raigad,",success,1.57,248.9,38.02,0.795,0.203,"[0.0, np.float64(627.7)]",2103.8,39.199,38.621,38.291,38.22,38.105,38.129,37.509,38.24
+pdb_12580_patna,CtrlS Patna DC1,Patna,success,2.08,603.9,33.99,0.892,0.215,"[0.0, np.float64(1290.1)]",27669.4,36.068,35.261,34.675,34.744,34.716,34.421,34.125,33.787
+pdb_2003_mumbai,Netmagic Vikhroli,Mumbai,success,7.3,6000.0,31.27,0.68,0.668,"[0.0, np.float64(113866.5)]",86329.5,38.622,37.752,37.789,37.943,38.114,38.472,35.39,35.547
+pdb_12447_lucknow,CtrlS Lucknow DC1,Lucknow,success,0.66,6000.0,34.29,0.223,0.155,"[0.0, np.float64(178317.1)]",,35.005,34.827,34.613,34.912,35.067,34.934,34.877,34.522
+pdb_2497_chennai,Nxtra Data Chennai DC 1,Chennai,non_decaying_profile,0.0,0.0,38.4,0.0,0.414,,,38.283,38.291,38.753,38.346,38.477,37.65,37.419,38.397
+pdb_13846_greater_no,YOTTA D1,Greater Noida,success,0.62,1016.6,33.03,0.787,0.094,"[0.0, np.float64(2872.7)]",3643.1,33.54,33.596,33.493,33.333,33.303,33.049,33.287,32.997
+pdb_14355_chennai,CtrlS Chennai DC2,Chennai,success,6.0,3893.1,36.72,0.944,0.251,"[0.0, np.float64(14626.5)]",103290.1,42.095,42.512,42.284,42.116,41.604,40.942,40.019,39.436
+pdb_9123_nanakaramg,Sify Global Delivery Center (Hyderabad),Nanakaramguda,success,0.68,6000.0,37.16,0.138,0.21,"[0.0, np.float64(240333.2)]",,37.656,37.895,37.47,37.982,38.106,37.596,37.748,37.433
+pdb_7988_bangalore,Netmagic Bangalore DC02,Bangalore,non_decaying_profile,0.0,0.0,35.56,0.0,0.533,,,33.826,34.581,34.413,34.267,34.888,34.943,35.335,35.557
+pdb_7866_kolkata,Sify-DLF-Kolkata,Kolkata,success,1.97,6000.0,31.96,0.674,0.176,"[0.0, np.float64(73646.6)]",151994.7,34.069,33.584,33.724,33.704,33.948,33.66,33.156,33.153
+pdb_4701_chennai,Netmagic Chennai,Chennai,success,3.84,386.3,39.62,0.914,0.325,"[np.float64(2.0), np.float64(770.6)]",4474.8,42.746,42.05,40.26,40.416,40.463,39.658,39.728,39.482
+pdb_1013_chennai,Reliance Chennai IDC,Chennai,non_decaying_profile,0.0,0.0,39.58,0.0,0.726,,,37.663,37.603,37.933,38.444,38.726,39.07,39.433,39.581
+pdb_16133_bhubaneswa,CtrlS Bhubaneswar DC1,Bhubaneswar,success,1.93,218.1,33.89,0.883,0.168,"[0.0, np.float64(469.2)]",809.5,35.177,34.897,33.965,33.912,33.883,33.801,34.096,33.93
+pdb_9628_mangalore,DeeNet Data Center Mangalore,Mangalore,success,4.14,378.8,35.88,0.963,0.225,"[np.float64(148.6), np.float64(609.0)]",3282.5,39.306,38.268,36.834,36.746,36.633,36.063,35.91,35.697
+pdb_12733_indore,NIXI Indore,Indore,success,2.06,40.0,36.25,0.339,0.148,"[0.0, np.float64(801.6)]",,36.565,36.185,35.947,36.102,36.352,36.413,36.361,36.336
+pdb_1772_pune,Web Werks Pune 1,Pune,non_decaying_profile,0.0,0.0,37.63,0.0,0.385,,,37.298,36.887,37.98,37.82,37.777,37.828,38.199,37.628
+pdb_4035_delhi,Sify Okhla NewDelhi,Delhi,non_decaying_profile,0.0,0.0,32.51,0.0,0.368,,,31.952,32.171,32.853,32.582,32.422,32.794,33.193,32.505
+pdb_9724_hyderabad,CtrlS Hyderabad DC2,Hyderabad,success,0.94,1019.1,37.06,0.829,0.126,"[0.0, np.float64(2702.0)]",32585.1,37.757,38.007,37.669,37.742,37.357,37.213,37.186,37.144
+pdb_16803_ahmedabad,CtrlS Ahmedabad DC1,Ahmedabad,success,1.2,6000.0,35.5,0.156,0.328,"[0.0, np.float64(240347.2)]",,36.214,36.262,37.011,36.815,36.986,36.359,36.49,35.984
