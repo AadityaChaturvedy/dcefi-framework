@@ -14,7 +14,7 @@ from src.ingestion import SourceDataUnavailable, _study_geometries, _utc_now
 
 class TestSourceOnlyIngestion(unittest.TestCase):
     def setUp(self):
-        with open(ROOT / "config" / "dc_clusters.json", "r", encoding="utf-8") as file_handle:
+        with open(ROOT / "config" / "dc_cohort_india.json", "r", encoding="utf-8") as file_handle:
             self.config = json.load(file_handle)
         self.original_gee_state = ingestion._GEE_INITIALIZED
 
@@ -22,13 +22,13 @@ class TestSourceOnlyIngestion(unittest.TestCase):
         ingestion._GEE_INITIALIZED = self.original_gee_state
 
     def test_study_site_schema_has_no_estimated_operational_fields(self):
-        clusters = self.config.get("clusters", [])
-        self.assertGreaterEqual(len(clusters), 5)
+        sites = self.config.get("sites", [])
+        self.assertGreaterEqual(len(sites), 20)
         unsupported_fields = {"capacity_mw_est", "cooling_type", "operational_year", "facility_type"}
-        for cluster in clusters:
-            self.assertTrue(8.0 <= cluster["latitude"] <= 36.0)
-            self.assertTrue(68.0 <= cluster["longitude"] <= 97.0)
-            self.assertFalse(unsupported_fields.intersection(cluster))
+        for site in sites:
+            self.assertTrue(8.0 <= site["latitude"] <= 36.0)
+            self.assertTrue(68.0 <= site["longitude"] <= 97.0)
+            self.assertFalse(unsupported_fields.intersection(site))
 
     def test_extractors_fail_closed_without_authenticated_source_access(self):
         ingestion._GEE_INITIALIZED = False

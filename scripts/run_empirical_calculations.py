@@ -10,7 +10,6 @@ Zero synthetic data, zero fallback values, full per-site provenance caching.
 Outputs all empirical datasets, statistical models, and reports into:
   - data/empirical/
   - data/manifests/
-  - data/processed/ (updated clean v2.0 schema for original 8 corridors)
 """
 
 from __future__ import annotations
@@ -117,8 +116,8 @@ def _interpolate_worldpop_at_radius(pop_by_r: dict[str, float], target_r_m: floa
 
 def _run_module_a_and_b(
     cohort: list[dict[str, Any]],
-) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
-    """Module A (Cross-sectional 2023-2025 + Orig-8 2023) & Module B (Seasonal partitioning)."""
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
+    """Module A (Cross-sectional 2023-2025) & Module B (Seasonal partitioning)."""
     logger.info("=== MODULE A & B: Cross-sectional (2023-2025) & Seasonal Partitioning ===")
 
     def _process_site(args: tuple[int, dict[str, Any]]) -> dict[str, Any]:
@@ -153,32 +152,12 @@ def _run_module_a_and_b(
             ),
         )
 
-        orig8_row = None
-        if site["in_original_8"]:
-            r_c = site["orig_core_radius_m"]
-            r_i = site["orig_baseline_inner_m"]
-            r_o = site["orig_baseline_outer_m"]
-            sc23 = _load_or_compute(
-                CACHE_DIR / f"orig8_2023_ls_{sid}.json",
-                lambda lat=lat, lon=lon, r_c=r_c, r_i=r_i, r_o=r_o: extract_landsat_scene_panel(
-                    lat, lon, "2023-01-01", "2023-12-31", core_radius_m=r_c, baseline_inner_m=r_i, baseline_outer_m=r_o
-                ),
-            )
-            s2_23 = _load_or_compute(
-                CACHE_DIR / f"orig8_2023_s2_{sid}.json",
-                lambda lat=lat, lon=lon, r_c=r_c, r_i=r_i, r_o=r_o: extract_sentinel_indices(
-                    lat, lon, "2023-01-01", "2023-12-31", core_radius_m=r_c, baseline_inner_m=r_i, baseline_outer_m=r_o
-                ),
-            )
-            orig8_row = (sc23, s2_23)
-
         return {
             "site": site,
             "dc_scenes": dc_scenes,
             "ctrl_scenes": ctrl_scenes,
             "s2_dc": s2_dc,
             "morph": morph,
-            "orig8_row": orig8_row,
         }
 
     with ThreadPoolExecutor(max_workers=4) as pool:
@@ -186,7 +165,6 @@ def _run_module_a_and_b(
 
     cross_rows: list[dict[str, Any]] = []
     seasonal_rows: list[dict[str, Any]] = []
-    orig8_2023_rows: list[dict[str, Any]] = []
     scene_manifests: dict[str, list[dict[str, Any]]] = {}
 
     l8_all_dt: list[float] = []
@@ -240,7 +218,6 @@ def _run_module_a_and_b(
                 "region": site["region"],
                 "latitude": lat,
                 "longitude": lon,
-                "in_original_8": site["in_original_8"],
                 "peeringdb_id": site["peeringdb_id"],
                 "peeringdb_net_count": site["peeringdb_net_count"],
                 "peeringdb_created_year": site["peeringdb_created_year"],
@@ -328,47 +305,6 @@ def _run_module_a_and_b(
                 }
             )
 
-        # Original 8 corridors exact 2023 corridor-radius benchmark (clean v2+ replacement)
-        if bundle["orig8_row"] is not None:
-            sc23, s2_23 = bundle["orig8_row"]
-            r_c = site["orig_core_radius_m"]
-            r_i = site["orig_baseline_inner_m"]
-            r_o = site["orig_baseline_outer_m"]
-            st23 = summarize_scene_series([s["delta_t_all"] for s in sc23])
-            st23_lulc = summarize_scene_series([s["delta_t_lulc"] for s in sc23 if s.get("delta_t_lulc") is not None])
-            orig8_2023_rows.append(
-                {
-                    "site_id": sid,
-                    "site_name": site["site_name"],
-                    "city": site["city"],
-                    "core_radius_m": r_c,
-                    "baseline_inner_m": r_i,
-                    "baseline_outer_m": r_o,
-                    "n_landsat_scenes_2023": st23["n_scenes"],
-                    "core_lst_mean_c": round(_safe_mean([s["core_lst_c"] for s in sc23]) or 0.0, 2),
-                    "base_lst_mean_c": round(_safe_mean([s["base_lst_c"] for s in sc23]) or 0.0, 2),
-                    "delta_t_all_mean_c": st23["mean"],
-                    "delta_t_all_se_hac": st23["se_hac_lag1"],
-                    "delta_t_all_t_hac": st23["t_stat_hac"],
-                    "delta_t_all_p_hac": st23["p_value_ttest_hac"],
-                    "delta_t_lulc_mean_c": st23_lulc["mean"],
-                    "st_qa_mean_k": round(_safe_mean([s["core_st_qa_k"] for s in sc23]) or 0.0, 2),
-                    "s2_valid_scenes_2023": s2_23["valid_scene_count"],
-                    "s2_ndvi_core": s2_23["ndvi_core"],
-                    "s2_ndvi_base": s2_23["ndvi_baseline"],
-                    "s2_delta_ndvi": s2_23["delta_ndvi"],
-                    "s2_ndbi_core": s2_23["ndbi_core"],
-                    "s2_delta_ndbi": s2_23["delta_ndbi"],
-                    "s2_ndmi_swir2_core": s2_23["ndmi_swir2_core"],
-                    "s2_delta_ndmi_swir2": s2_23["delta_ndmi_swir2"],
-                    "s2_albedo_core": s2_23["albedo_core"],
-                    "s2_delta_albedo": s2_23["delta_albedo"],
-                    "era5_overpass_t2m_c": round(_safe_mean([s["era5_t2m_c"] for s in sc23]) or 0.0, 2),
-                    "era5_overpass_solar_wm2": round(_safe_mean([s["era5_solar_wm2"] for s in sc23]) or 0.0, 1),
-                    "product_ids_2023": [s["product_id"] for s in sc23],
-                }
-            )
-
     # Apply BH-FDR across cohort p-values
     q_all = benjamini_hochberg_fdr([r["delta_t_all_p_hac"] for r in cross_rows])
     q_lulc = benjamini_hochberg_fdr([r["delta_t_lulc_p_hac"] for r in cross_rows])
@@ -422,7 +358,7 @@ def _run_module_a_and_b(
         },
         "scene_manifests": scene_manifests,
     }
-    return cross_rows, seasonal_rows, orig8_2023_rows, summary
+    return cross_rows, seasonal_rows, summary
 
 
 def _run_module_c(
@@ -585,14 +521,9 @@ def _run_module_d(
             }
         )
 
-    # Wind-aligned Upwind vs Downwind extraction on Original 8 + top 12 highest positive dT sites (20 total)
+    # Wind-aligned Upwind vs Downwind extraction on top 20 highest positive dT sites
     ranked = sorted(cross_rows, key=lambda r: -r["delta_t_all_mean_c"])
-    target_ids: list[str] = [r["site_id"] for r in cross_rows if r["in_original_8"]]
-    for r in ranked:
-        if r["site_id"] not in target_ids:
-            target_ids.append(r["site_id"])
-        if len(target_ids) >= 20:
-            break
+    target_ids: list[str] = [r["site_id"] for r in ranked[:20]]
 
     site_map = {s["site_id"]: s for s in cohort}
     asymmetry_rows: list[dict[str, Any]] = []
@@ -695,9 +626,9 @@ def _run_module_e(
         idx, site = args
         sid = site["site_id"]
         ctrl = site["matched_control"]
-        r_c = site["orig_core_radius_m"] if site["in_original_8"] else 250
-        r_i = site["orig_baseline_inner_m"] if site["in_original_8"] else 1500
-        r_o = site["orig_baseline_outer_m"] if site["in_original_8"] else 4000
+        r_c = int(site.get("parcel_core_radius_m") or 250)
+        r_i = int(site.get("parcel_baseline_inner_m") or 1500)
+        r_o = int(site.get("parcel_baseline_outer_m") or 4000)
         logger.info("[%s/%s] 2015-2025 panel: %s (r_core=%sm, pdb_yr=%s)", idx, len(targets), sid, r_c, site["peeringdb_created_year"])
 
         dc_scenes: list[dict[str, Any]] = []
@@ -780,7 +711,6 @@ def _run_module_e(
                 "site_id": sid,
                 "site_name": site["site_name"],
                 "city": site["city"],
-                "in_original_8": site["in_original_8"],
                 "peeringdb_created_year": site["peeringdb_created_year"],
                 "year": yr,
                 "n_dc_scenes": len(d_yr),
@@ -836,7 +766,6 @@ def _run_module_e(
             {
                 "site_id": sid,
                 "site_name": site["site_name"],
-                "in_original_8": site["in_original_8"],
                 "peeringdb_created_year": site["peeringdb_created_year"],
                 "empirical_ndbi_step_year": best_step_yr,
                 "empirical_ndbi_step_jump": round(best_step_jump, 4) if best_step_yr is not None else None,
@@ -945,30 +874,6 @@ def _export_csv(path: Path, rows: list[dict[str, Any]], drop_keys: set[str] | No
             writer.writerow({k: r.get(k) for k in fieldnames})
 
 
-def _sync_legacy_processed_files(orig8_2023_rows: list[dict[str, Any]]) -> None:
-    """Update data/processed/dc_ingested_features.{csv,json} with clean v2+ 2023 empirical records."""
-    proc_dir = ROOT / "data" / "processed"
-    proc_dir.mkdir(parents=True, exist_ok=True)
-    clean_rows = []
-    for r in orig8_2023_rows:
-        row = {k: v for k, v in r.items() if k != "product_ids_2023"}
-        clean_rows.append(row)
-
-    _export_csv(proc_dir / "dc_ingested_features.csv", clean_rows)
-    with open(proc_dir / "dc_ingested_features.json", "w", encoding="utf-8") as f:
-        json.dump(
-            {
-                "schema_version": "2.1",
-                "retrieved_at_utc": _utc_now(),
-                "synthetic_data_used": False,
-                "note": "Cleaned 2023 empirical benchmark for the 8 original corridors (purged unverified engineering estimates, added HAC SEs, water/DEM masks, LULC parity, and non-water Sentinel-2 differentials).",
-                "results": clean_rows,
-            },
-            f,
-            indent=2,
-        )
-
-
 def _write_markdown_report(master: dict[str, Any]) -> None:
     """Write a complete, standalone empirical report recording every verified metric and test."""
     lines: list[str] = []
@@ -1003,29 +908,16 @@ def _write_markdown_report(master: dict[str, Any]) -> None:
         )
     a("")
 
-    # 2. Original 8 Corridors 2023 Fixed Benchmark
-    a("## 2. Original 8 Corridors Clean 2023 Benchmark (Config Radii, Fixed Pipeline)\n")
-    a("| Site ID | $r_{\\text{core}}$ (m) | $N_{\\text{sc}}$ | Core LST (°C) | Base LST (°C) | $\\Delta T_{\\text{all}} \\pm \\text{SE}_{\\text{HAC}}$ (°C) | $t_{\\text{HAC}}$ ($p$) | $\\Delta T_{\\text{LULC}}$ (°C) | S2 $\\Delta\\text{NDVI}$ | S2 $\\Delta\\text{NDMI}_{\\text{SWIR2}}$ | S2 $\\Delta\\text{Albedo}$ |")
-    a("| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
-    for r in sorted(master["original_8_2023_benchmark"], key=lambda x: -x["delta_t_all_mean_c"]):
-        a(
-            f"| `{r['site_id']}` | {r['core_radius_m']} | {r['n_landsat_scenes_2023']} | "
-            f"{_fmt(r['core_lst_mean_c'], '.2f')} | {_fmt(r['base_lst_mean_c'], '.2f')} | "
-            f"`{_fmt(r['delta_t_all_mean_c'], '+.2f')} ± {_fmt(r['delta_t_all_se_hac'], '.2f')}` | `{_fmt(r['delta_t_all_t_hac'], '.2f')}` (`{_fmt(r['delta_t_all_p_hac'], '.2e')}`) | "
-            f"`{_fmt(r['delta_t_lulc_mean_c'], '+.2f')}` | `{_fmt(r['s2_delta_ndvi'], '+.3f')}` | `{_fmt(r['s2_delta_ndmi_swir2'], '+.3f')}` | `{_fmt(r['s2_delta_albedo'], '+.3f')}` |"
-        )
-    a("")
-
-    # 3. Seasonal Partitioning
+    # 2. Seasonal Partitioning
     seas = cs_sum["seasonal_tests"]
-    a("## 3. Seasonal Partitioning (IMD Seasons, 2023–2025)\n")
+    a("## 2. Seasonal Partitioning (IMD Seasons, 2023–2025)\n")
     a(f"- **Complete 4-Season Sites:** `{seas['n_sites_complete_4seasons']}`")
     a(f"- **Season Means ($\\Delta T_{{{{all}}}}$):** Winter DJF `{_fmt(seas['season_means_c'].get('Winter_DJF'), '+.3f')} °C`, Pre-Monsoon MAM `{_fmt(seas['season_means_c'].get('PreMonsoon_MAM'), '+.3f')} °C`, Monsoon JJAS `{_fmt(seas['season_means_c'].get('Monsoon_JJAS'), '+.3f')} °C`, Post-Monsoon ON `{_fmt(seas['season_means_c'].get('PostMonsoon_ON'), '+.3f')} °C`".replace("{{all}}", "\\text{all}"))
     a(f"- **Pre-Monsoon vs. Winter Contrast:** `{_fmt(seas['premonsoon_minus_winter_c'], '+.4f')} °C`, paired $t={_fmt(seas['paired_t_premonsoon_vs_winter'], '.3f')}$ ($p={_fmt(seas['paired_p_premonsoon_vs_winter'], '.4g')}$), Wilcoxon $p={_fmt(seas['wilcoxon_p_premonsoon_vs_winter'], '.4g')}$; Friedman $\\chi^2={_fmt(seas['friedman_chi2'], '.3f')}$ ($p={_fmt(seas['friedman_p'], '.4g')}$)\n")
 
-    # 4. Diurnal & Nighttime MODIS/VIIRS
+    # 3. Diurnal & Nighttime MODIS/VIIRS
     diu = master["diurnal_summary"]
-    a("## 4. Diurnal & Nighttime Thermal Signatures (MODIS Terra/Aqua + VIIRS, 2023–2025)\n")
+    a("## 3. Diurnal & Nighttime Thermal Signatures (MODIS Terra/Aqua + VIIRS, 2023–2025)\n")
     a("| Sensor / Overpass | $N_{\\text{sites}}$ | Cohort Mean $\\Delta T$ (°C) | Median (°C) | SD (°C) | $t$ vs 0 | $p_{\\text{ttest}}$ | $p_{\\text{Wilcoxon}}$ |")
     a("| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
     for k, v in diu.items():
@@ -1037,17 +929,17 @@ def _write_markdown_report(master: dict[str, Any]) -> None:
             a(f"- **{k}:** Pearson $r={_fmt(v['pearson_r'], '.4f')}$ ($p={_fmt(v['pearson_p'], '.3e')}$), Spearman $\\rho={_fmt(v['spearman_rho'], '.4f')}$ ($p={_fmt(v['spearman_p'], '.3e')}$, $n={v['n']}$)")
     a("")
 
-    # 5. Radial Decay & Wind-Aligned Asymmetry
+    # 4. Radial Decay & Wind-Aligned Asymmetry
     rad_sum = master["radial_summary"]
-    a("## 5. Radial Thermal Decay & Wind-Aligned Downwind/Upwind Asymmetry\n")
+    a("## 4. Radial Thermal Decay & Wind-Aligned Downwind/Upwind Asymmetry\n")
     a(f"- **Valid Decaying Fits ($R^2 \\ge 0.50$):** `{rad_sum['n_valid_decay_fits_r2_ge_05']}/{rad_sum['n_sites_profiled']}` sites")
     a(f"- **Median Decay Length $\\lambda$:** `{_fmt(rad_sum['median_decay_length_m'], '.1f')} m` (IQR `{_fmt(rad_sum['iqr_decay_length_m'], '.1f')} m`)")
     a(f"- **Total WorldPop 2024 Population Inside Fitted Plume Radii ($\\lambda$):** `{_fmt(rad_sum['total_exposed_pop_within_lambda'], '.0f')}` residents")
     a(f"- **Wind-Aligned Asymmetry ($N={rad_sum['n_wind_asymmetry_sites']}$ sites, 150–1000 m mid-plume):** Mean Downwind − Upwind = `{_fmt(rad_sum['mean_mid_plume_dw_minus_uw_c'], '+.4f')} °C` ($p={_fmt(rad_sum['p_mid_plume_dw_vs_uw'], '.4g')}$)\n")
 
-    # 6. Causal Longitudinal & DiD
+    # 5. Causal Longitudinal & DiD
     did = master["longitudinal_did"]
-    a("## 6. 11-Year Longitudinal Analysis & Causal TWFE Difference-in-Differences (2015–2025)\n")
+    a("## 5. 11-Year Longitudinal Analysis & Causal TWFE Difference-in-Differences (2015–2025)\n")
     for timing_key in ("peeringdb_timing", "peeringdb_timing_urban_lcz_only", "empirical_ndbi_step_timing"):
         a(f"### Timing Regime: `{timing_key}`\n")
         a("| Outcome (DC − Matched Control) | $N_{\\text{pairs}}$ | $N_{\\text{obs}}$ | Static TWFE DiD $\\hat{\\beta}_{\\text{Post}}$ | Clustered SE | $p_{\\text{DiD}}$ | Pre-Trend $F$ ($p$) | Parallel Trends Plausible? | Paired Post−Pre Mean ($p$) |")
@@ -1068,19 +960,19 @@ def _write_markdown_report(master: dict[str, Any]) -> None:
         a("")
 
     a("### Site-Level Mann-Kendall & Theil-Sen Trends (2015–2025)\n")
-    a("| Site ID | Orig 8? | PDB Yr | NDBI Step Yr | $\\tau_{\\text{MK}}(\\Delta T)$ | Slope $\\Delta T$ (°C/yr) | $p_{\\text{MK}}(\\Delta T)$ | $\\tau_{\\text{MK}}(\\Delta\\Delta T_{\\text{Ctrl}})$ | Slope $\\Delta\\Delta T$ (°C/yr) | $p_{\\text{MK}}(\\Delta\\Delta T)$ |")
-    a("| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
+    a("| Site ID | PDB Yr | NDBI Step Yr | $\\tau_{\\text{MK}}(\\Delta T)$ | Slope $\\Delta T$ (°C/yr) | $p_{\\text{MK}}(\\Delta T)$ | $\\tau_{\\text{MK}}(\\Delta\\Delta T_{\\text{Ctrl}})$ | Slope $\\Delta\\Delta T$ (°C/yr) | $p_{\\text{MK}}(\\Delta\\Delta T)$ |")
+    a("| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
     for m in did["site_mann_kendall_trends"]:
         m1, m2 = m["mk_dc_delta_t"], m["mk_ddt_vs_ctrl"]
         a(
-            f"| `{m['site_id']}` | {m['in_original_8']} | {m['peeringdb_created_year']} | {m['empirical_ndbi_step_year']} | "
+            f"| `{m['site_id']}` | {m['peeringdb_created_year']} | {m['empirical_ndbi_step_year']} | "
             f"`{_fmt(m1.get('kendall_tau'), '+.3f')}` | `{_fmt(m1.get('theil_sen_slope_per_yr'), '+.4f')}` | `{_fmt(m1.get('mk_p_value'), '.4g')}` | "
             f"`{_fmt(m2.get('kendall_tau'), '+.3f')}` | `{_fmt(m2.get('theil_sen_slope_per_yr'), '+.4f')}` | `{_fmt(m2.get('mk_p_value'), '.4g')}` |"
         )
     a("")
 
-    # 7. Driver Regressions
-    a("## 7. Cross-Cohort Biophysical & Climatic Driver Regressions (Standardized OLS, HC3 SE)\n")
+    # 6. Driver Regressions
+    a("## 6. Cross-Cohort Biophysical & Climatic Driver Regressions (Standardized OLS, HC3 SE)\n")
     for target, reg in master["driver_regressions"].items():
         if reg.get("status") != "success":
             continue
@@ -1095,9 +987,9 @@ def _write_markdown_report(master: dict[str, Any]) -> None:
             )
         a("")
 
-    # 8. DCEFI v2
+    # 7. DCEFI v2
     dc2 = master["dcefi_v2"]
-    a("## 8. DCEFI v2 Composite Index (CRITIC, Entropy, Equal & 10,000-Draw Dirichlet MC Stability)\n")
+    a("## 7. DCEFI v2 Composite Index (CRITIC, Entropy, Equal & 10,000-Draw Dirichlet MC Stability)\n")
     a(f"- **CRITIC Objective Weights:** `{dc2['weights']['critic']}`")
     a(f"- **Shannon Entropy Weights:** `{dc2['weights']['entropy']}`")
     a(f"- **Cross-Scheme Rank Concordance (CRITIC vs Entropy):** Kendall $\\tau={dc2['cross_scheme_concordance']['critic_vs_entropy_kendall_tau']}$, Spearman $\\rho={dc2['cross_scheme_concordance']['critic_vs_entropy_spearman_rho']}$")
@@ -1136,7 +1028,7 @@ def main() -> None:
     if missing_ctrl:
         raise SourceDataUnavailable(f"Cohort has sites without matched controls: {missing_ctrl}")
 
-    cross_rows, seasonal_rows, orig8_2023_rows, cross_summary = _run_module_a_and_b(cohort)
+    cross_rows, seasonal_rows, cross_summary = _run_module_a_and_b(cohort)
     diurnal_rows, diurnal_summary = _run_module_c(cohort, cross_rows)
     radial_rows, asymmetry_rows, radial_summary = _run_module_d(cohort, cross_rows)
     annual_rows, did_results = _run_module_e(cohort)
@@ -1154,7 +1046,6 @@ def main() -> None:
                 "region": s["region"],
                 "latitude": s["latitude"],
                 "longitude": s["longitude"],
-                "in_original_8": s["in_original_8"],
                 "is_longitudinal_target": s["is_longitudinal_target"],
                 "peeringdb_id": s["peeringdb_id"],
                 "peeringdb_net_count": s["peeringdb_net_count"],
@@ -1180,7 +1071,6 @@ def main() -> None:
     EMPIRICAL_DIR.mkdir(parents=True, exist_ok=True)
     _export_csv(EMPIRICAL_DIR / "cohort_sites_and_controls.csv", cohort_flat)
     _export_csv(EMPIRICAL_DIR / "cross_sectional_2023_2025.csv", cross_rows)
-    _export_csv(EMPIRICAL_DIR / "cross_sectional_original8_2023.csv", orig8_2023_rows, drop_keys={"product_ids_2023"})
     _export_csv(EMPIRICAL_DIR / "seasonal_anomalies_2023_2025.csv", seasonal_rows)
     _export_csv(EMPIRICAL_DIR / "diurnal_nighttime_modis_viirs.csv", diurnal_rows)
     _export_csv(EMPIRICAL_DIR / "radial_plume_profiles.csv", radial_rows)
@@ -1268,7 +1158,6 @@ def main() -> None:
         },
         "cross_sectional_summary": clean_cross_sum,
         "cross_sectional": clean_cross,
-        "original_8_2023_benchmark": orig8_2023_rows,
         "seasonal_anomalies": seasonal_rows,
         "diurnal_summary": diurnal_summary,
         "diurnal_sites": diurnal_rows,
@@ -1288,7 +1177,6 @@ def main() -> None:
         json.dump(master, f, indent=2)
 
     _write_markdown_report(master)
-    _sync_legacy_processed_files(orig8_2023_rows)
     logger.info("All empirical calculations complete and recorded to %s", EMPIRICAL_DIR)
 
 

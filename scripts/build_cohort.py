@@ -3,7 +3,7 @@
 
 1. Fetches live facility registry from PeeringDB (`https://www.peeringdb.com/api/fac?country=IN`).
 2. Deduplicates co-located facilities within 1000 m, retaining top commercial campuses
-   plus all 8 original benchmark corridors from `config/dc_clusters.json`.
+   (`net_count >= 3`, up to `target_peeringdb_top_n`).
 3. Uses Google Earth Engine (`RUB/RUBCLIM/LCZ`, `COPERNICUS/DEM/GLO30_2024_1`,
    `ESA/WorldCover/v200`, `JRC/GSW1_4/GlobalSurfaceWater`) to select an objective,
    water-free, elevation-matched, same-LCZ non-data-center control parcel >= 3 km from
@@ -143,10 +143,9 @@ def fetch_peeringdb_india() -> dict[str, Any]:
 
 def build_cohort_sites(
     pdb_facilities: list[dict[str, Any]],
-    orig_clusters: list[dict[str, Any]],
     target_peeringdb_top_n: int = 40,
 ) -> list[dict[str, Any]]:
-    """Combine all 8 original corridors with top spatially distinct PeeringDB campuses."""
+    """Select top spatially distinct (>= 1 km) commercial PeeringDB campuses in India."""
     # Sort PeeringDB facilities by net_count descending, then ix_count descending
     sorted_pdb = sorted(
         pdb_facilities,
@@ -154,7 +153,7 @@ def build_cohort_sites(
         reverse=True,
     )
 
-    # First keep greedy >=1 km distinct PeeringDB facilities with net_count >= 3
+    # Keep greedy >=1 km distinct PeeringDB facilities with net_count >= 3
     pdb_distinct: list[dict[str, Any]] = []
     for fac in sorted_pdb:
         if int(fac.get("net_count") or 0) < 3:
@@ -166,49 +165,8 @@ def build_cohort_sites(
             break
 
     cohort: list[dict[str, Any]] = []
-
-    # Step A: Add all 8 original corridors first (linking nearest PeeringDB facility within 1.5 km if present)
-    for orig in orig_clusters:
-        olat, olon = float(orig["latitude"]), float(orig["longitude"])
-        nearest = min(
-            pdb_facilities,
-            key=lambda d: haversine_m(olat, olon, float(d["latitude"]), float(d["longitude"])),
-        )
-        dist_nearest = haversine_m(olat, olon, float(nearest["latitude"]), float(nearest["longitude"]))
-        linked_pdb = nearest if dist_nearest <= 1500.0 else None
-        pdb_created = linked_pdb.get("created") if linked_pdb else None
-        pdb_year = int(pdb_created[:4]) if pdb_created else None
-
-        cohort.append(
-            {
-                "site_id": orig["id"],
-                "site_name": orig["name"],
-                "city": orig["city"],
-                "region": orig["region"],
-                "latitude": olat,
-                "longitude": olon,
-                "in_original_8": True,
-                "orig_core_radius_m": int(orig["core_radius_m"]),
-                "orig_baseline_inner_m": int(orig["baseline_ring_inner_m"]),
-                "orig_baseline_outer_m": int(orig["baseline_ring_outer_m"]),
-                "parcel_core_radius_m": 250,
-                "parcel_baseline_inner_m": 1500,
-                "parcel_baseline_outer_m": 4000,
-                "source_provenance": "original_config + PeeringDB" if linked_pdb else "original_config",
-                "peeringdb_id": int(linked_pdb["id"]) if linked_pdb else None,
-                "peeringdb_name": linked_pdb.get("name") if linked_pdb else None,
-                "peeringdb_net_count": int(linked_pdb.get("net_count") or 0) if linked_pdb else None,
-                "peeringdb_created_utc": pdb_created,
-                "peeringdb_created_year": pdb_year,
-                "is_longitudinal_target": True,
-            }
-        )
-
-    # Step B: Add non-overlapping PeeringDB campuses (>= 1 km from existing cohort centroids)
     for fac in pdb_distinct:
         flat, flon = float(fac["latitude"]), float(fac["longitude"])
-        if any(haversine_m(flat, flon, c["latitude"], c["longitude"]) < 1000.0 for c in cohort):
-            continue
         pdb_created = fac.get("created")
         pdb_year = int(pdb_created[:4]) if pdb_created else None
         city_slug = "".join(ch if ch.isalnum() else "_" for ch in (fac.get("city") or "india").lower()).strip("_")[:10]
@@ -221,10 +179,6 @@ def build_cohort_sites(
                 "region": (fac.get("state") or "").strip(),
                 "latitude": round(flat, 6),
                 "longitude": round(flon, 6),
-                "in_original_8": False,
-                "orig_core_radius_m": None,
-                "orig_baseline_inner_m": None,
-                "orig_baseline_outer_m": None,
                 "parcel_core_radius_m": 250,
                 "parcel_baseline_inner_m": 1500,
                 "parcel_baseline_outer_m": 4000,
@@ -307,10 +261,8 @@ def match_controls_for_cohort(
         site["dc_built_frac_250m"] = round(attr["built_frac"], 4) if attr["built_frac"] is not None else None
         site["dc_water_frac_250m"] = round(attr["water_frac"], 4) if attr["water_frac"] is not None else None
 
-    # All known DC coordinates (all 203 PeeringDB facilities + all original 8 corridors)
-    all_dc_coords = [(float(d["latitude"]), float(d["longitude"])) for d in all_pdb_facilities] + [
-        (s["latitude"], s["longitude"]) for s in cohort
-    ]
+    # All known DC coordinates from PeeringDB India registry
+    all_dc_coords = [(float(d["latitude"]), float(d["longitude"])) for d in all_pdb_facilities]
 
     # Candidate grid: 12 bearings x {6000 m, 9000 m, 12000 m}
     candidates: list[dict[str, Any]] = []
@@ -405,10 +357,8 @@ def main() -> None:
         raise SystemExit("Google Earth Engine initialization failed.")
 
     pdb = fetch_peeringdb_india()
-    with open(ROOT / "config" / "dc_clusters.json", "r", encoding="utf-8") as f:
-        orig_clusters = json.load(f).get("clusters", [])
 
-    cohort = build_cohort_sites(pdb["facilities"], orig_clusters, target_peeringdb_top_n=40)
+    cohort = build_cohort_sites(pdb["facilities"], target_peeringdb_top_n=40)
     cohort = match_controls_for_cohort(cohort, pdb["facilities"])
 
     manifests_dir = ROOT / "data" / "manifests"
@@ -417,12 +367,12 @@ def main() -> None:
         json.dump(pdb, f, indent=2)
 
     cohort_payload = {
-        "schema_version": "3.0",
+        "schema_version": "3.1",
         "generated_at_utc": _utc_now(),
         "synthetic_data_used": False,
         "selection_protocol": (
-            "All 8 original benchmark corridors + top 40 spatially distinct (>=1000m separation, net_count>=3) "
-            "commercial Indian PeeringDB facilities, each paired with an algorithmic LCZ + DEM (±30m) + "
+            "Top 40 spatially distinct (>=1000m separation, net_count>=3) commercial Indian "
+            "PeeringDB facilities, each paired with an algorithmic LCZ + DEM (±30m) + "
             "ESA WorldCover built-up matched non-DC control parcel >=3000m from any PeeringDB facility."
         ),
         "n_sites": len(cohort),
